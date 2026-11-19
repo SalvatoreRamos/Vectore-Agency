@@ -161,11 +161,13 @@ app.use(express.urlencoded({ extended: true }));
 // ==================================================
 app.get('/robots.txt', (req, res) => {
   res.type('text/plain');
+  res.set('Cache-Control', 'public, max-age=0, must-revalidate');
   res.sendFile(path.join(__dirname, 'robots.txt'));
 });
 
 app.get('/sitemap.xml', (req, res) => {
   res.type('application/xml');
+  res.set('Cache-Control', 'public, max-age=0, must-revalidate');
   res.sendFile(path.join(__dirname, 'sitemap.xml'));
 });
 
@@ -186,10 +188,39 @@ app.use((req, res, next) => {
 });
 
 // ==================================================
-// Clean URL Normalization & 301 Redirects
-// Strips .html extensions and trailing slashes to unify canonical URLs
+// Clean URL Normalization & Single-Hop 301 Redirects
+// Strips known .html extensions and trailing slashes without multi-hop chains
 // ==================================================
+const LEGACY_SINGLE_HOP_REDIRECTS = new Map([
+  ['/index.html', '/'],
+  ['/index2.html', '/'],
+  ['/pe', '/'],
+  ['/es', '/'],
+  ['/en', '/'],
+  ['/catalogo', '/#taller'],
+  ['/catalogo.html', '/#taller'],
+  ['/checkout', '/#cotizar'],
+  ['/checkout.html', '/#cotizar'],
+  ['/flow-express.html', '/vf']
+]);
+
+const CLEAN_HTML_PAGES = new Set([
+  '/software.html',
+  '/terminos.html',
+  '/privacidad.html',
+  '/politica-devoluciones.html',
+  '/libro-reclamaciones.html',
+  '/clientes.html',
+  '/inversiones.html',
+  '/admin.html',
+  '/reset-password.html'
+]);
+
 app.use((req, res, next) => {
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    return next();
+  }
+
   const p = req.path;
 
   // Skip API routes and static asset folders
@@ -197,23 +228,24 @@ app.use((req, res, next) => {
     return next();
   }
 
-  // Normalize /index.html -> /
-  if (p === '/index.html') {
-    return res.redirect(301, '/');
+  const hasTrailingSlash = p.length > 1 && p.endsWith('/');
+  const normalizedPath = hasTrailingSlash ? p.slice(0, -1) : p;
+  const query = req.url.slice(p.length);
+
+  // Explicit 1-hop legacy redirects
+  if (LEGACY_SINGLE_HOP_REDIRECTS.has(normalizedPath)) {
+    return res.redirect(301, LEGACY_SINGLE_HOP_REDIRECTS.get(normalizedPath));
   }
 
-  // Strip .html extension for clean public URLs
-  if (p.endsWith('.html')) {
-    const cleanPath = p.slice(0, -5);
-    const query = req.url.slice(p.length);
+  // Known public/private .html pages -> 1-hop strip .html (preserving query string)
+  if (CLEAN_HTML_PAGES.has(normalizedPath)) {
+    const cleanPath = normalizedPath.slice(0, -5);
     return res.redirect(301, cleanPath + query);
   }
 
-  // Remove trailing slashes (except root '/')
-  if (p.length > 1 && p.endsWith('/')) {
-    const cleanPath = p.slice(0, -1);
-    const query = req.url.slice(p.length);
-    return res.redirect(301, cleanPath + query);
+  // Remove trailing slashes on any other non-root path
+  if (hasTrailingSlash) {
+    return res.redirect(301, normalizedPath + query);
   }
 
   next();
@@ -277,19 +309,6 @@ app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
 
-// Legacy multi-site & store URLs cleanly redirected
-app.get(['/pe', '/es', '/en'], (req, res) => {
-  res.redirect(301, '/');
-});
-
-app.get('/catalogo', (req, res) => {
-  res.redirect(301, '/#taller');
-});
-
-app.get('/checkout', (req, res) => {
-  res.redirect(301, '/#cotizar');
-});
-
 // Vectore Flow SaaS Page
 app.get('/software', (req, res) => {
   res.sendFile(path.join(__dirname, 'software.html'));
@@ -342,12 +361,40 @@ app.get('/vf', (req, res) => {
   res.sendFile(path.join(__dirname, 'flow-express.html'));
 });
 
-// Catch-all -> Serve Unified Corporate Home
+// Catch-all -> True HTTP 404 (prevents Soft-404 / alternate canonical issues in Search Console)
 app.get('*', (req, res) => {
   if (req.path.startsWith('/api/')) {
     return res.status(404).json({ success: false, message: 'Route not found' });
   }
-  res.sendFile(path.join(__dirname, 'index.html'));
+  res
+    .status(404)
+    .set('X-Robots-Tag', 'noindex, nofollow')
+    .send(`<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>404 — Página no encontrada | Agencia Vectore</title>
+  <style>
+    body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0C0927;color:#F5F4FF;font-family:Inter,system-ui,-apple-system,sans-serif;padding:24px;text-align:center}
+    main{max-width:460px;padding:36px 28px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid rgba(134,85,255,.35)}
+    .code{display:inline-block;font-weight:800;font-size:.85rem;letter-spacing:.12em;color:#FFBB55;margin-bottom:10px}
+    h1{margin:0 0 10px;font-size:1.65rem;line-height:1.2}
+    p{margin:0 0 24px;color:rgba(245,244,255,.72);line-height:1.55;font-size:.96rem}
+    a{display:inline-block;padding:12px 22px;border-radius:999px;background:#8655FF;color:#fff;text-decoration:none;font-weight:600;transition:opacity .2s}
+    a:hover{opacity:.9}
+  </style>
+</head>
+<body>
+  <main>
+    <span class="code">ERROR 404</span>
+    <h1>Ruta no disponible</h1>
+    <p>La dirección solicitada ya no existe o fue trasladada al portal corporativo principal.</p>
+    <a href="https://www.agenciavectore.com/">Ir a Agencia Vectore</a>
+  </main>
+</body>
+</html>`);
 });
 
 // Error handling middleware

@@ -220,7 +220,7 @@ router.post('/forgotpassword', async (req, res) => {
 
         const host = req.get('host');
         const protocol = req.protocol === 'http' && host.includes('localhost') ? 'http' : 'https';
-        const resetUrl = `${protocol}://${host}/reset-password.html?token=${resetToken}`;
+        const resetUrl = `${protocol}://${host}/reset-password?token=${resetToken}`;
 
         await sendEmail({
             email: user.email,
