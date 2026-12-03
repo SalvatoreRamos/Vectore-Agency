@@ -120,6 +120,25 @@
             fill: #120042;
         }
 
+        .nav-link.nav-link--cuadra {
+            color: #C6FF33;
+            font-weight: 700;
+        }
+
+        .nav-link.nav-link--cuadra:hover {
+            color: #ffffff;
+        }
+
+        @media (min-width: 769px) {
+            .navbar.scrolled .nav-link.nav-link--cuadra {
+                color: #7D39EB;
+            }
+
+            .navbar.scrolled .nav-link.nav-link--cuadra:hover {
+                color: #ffffff;
+            }
+        }
+
         .mockup-container {
             position: relative;
             margin-top: 60px;
@@ -359,7 +378,7 @@
                 <li><a href="/" class="nav-link">Agencia</a></li>
                 <li><a href="#features" class="nav-link">Vectore Flow</a></li>
                 <li><a href="#pricing" class="nav-link">Planes Flow</a></li>
-                <li><a href="#cuadra" class="nav-link" style="color: #C6FF33; font-weight: 700;">Cuadra SaaS</a></li>
+                <li><a href="#cuadra" class="nav-link nav-link--cuadra">Cuadra SaaS</a></li>
                 <li><a href="#download" class="nav-link"
                         style="background: var(--white); color: var(--dark);">Descargar</a></li>
             </ul>
