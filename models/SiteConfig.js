@@ -26,7 +26,7 @@ const DEFAULT_BUSINESS_LINES = [
     {
         code: 'GIRO 03 · SOFTWARE',
         title: 'Software a Medida & IA',
-        description: 'Plataformas web/desktop, automatización con IA y nuestro ERP propio Vectore Flow.'
+        description: 'Plataformas web/desktop, automatización con IA y nuestros SaaS propios Vectore Flow y Cuadra.'
     }
 ];
 

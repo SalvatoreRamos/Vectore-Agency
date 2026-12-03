@@ -1410,12 +1410,26 @@ video {
 }
 
 /* ==========================================================================
-   VECTORE FLOW SAAS & CLIENT PORTAL SHOWCASE
+   VECTORE FLOW, CUADRA SAAS & CLIENT PORTAL SHOWCASE
    ========================================================================== */
 .ecosystem-grid {
     display: grid;
     grid-template-columns: 1.15fr 0.85fr;
     gap: 26px;
+}
+
+.ecosystem-saas-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px;
+    margin-bottom: 26px;
+}
+
+.ecosystem-panel--portal-wide {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    align-items: center;
+    gap: clamp(20px, 3vw, 40px);
 }
 
 .ecosystem-panel {
@@ -1492,6 +1506,204 @@ video {
 
 .ecosystem-panel--flow:hover .flow-preview-frame img {
     transform: scale(1.03);
+}
+
+/* Cuadra SaaS Panel (Obsidian #000000 + Violet #7D39EB + Neon Lime #C6FF33) */
+.ecosystem-panel--cuadra {
+    background:
+        radial-gradient(circle at 88% 12%, rgba(198, 255, 51, 0.16) 0%, rgba(125, 57, 235, 0.24) 44%, transparent 72%),
+        linear-gradient(160deg, #111119 0%, #07070B 62%, #000000 100%);
+    border-color: rgba(198, 255, 51, 0.38);
+    color: #ffffff;
+}
+
+.ecosystem-panel--cuadra h3 {
+    color: #ffffff;
+}
+
+.ecosystem-panel--cuadra p {
+    color: rgba(244, 244, 250, 0.88);
+}
+
+.ecosystem-panel--cuadra .eyebrow-tag,
+[data-theme="light"] .ecosystem-panel--cuadra .eyebrow-tag {
+    color: #C6FF33;
+    font-weight: 600;
+    background: rgba(198, 255, 51, 0.12);
+    border-color: rgba(198, 255, 51, 0.38);
+}
+
+.ecosystem-panel--cuadra .btn-client-hub,
+[data-theme="light"] .ecosystem-panel--cuadra .btn-client-hub {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.24);
+}
+
+.ecosystem-panel--cuadra .btn-client-hub:hover,
+[data-theme="light"] .ecosystem-panel--cuadra .btn-client-hub:hover {
+    background: rgba(125, 57, 235, 0.28);
+    border-color: #C6FF33;
+    color: #ffffff;
+}
+
+.btn-cta-pill--cuadra,
+[data-theme="light"] .btn-cta-pill--cuadra {
+    background: #C6FF33;
+    color: #000000;
+    border: 1px solid #C6FF33;
+    font-weight: 800;
+    box-shadow: 0 10px 26px rgba(198, 255, 51, 0.22);
+}
+
+.btn-cta-pill--cuadra:hover,
+[data-theme="light"] .btn-cta-pill--cuadra:hover {
+    background: #D4FF66;
+    border-color: #D4FF66;
+    color: #000000;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px rgba(198, 255, 51, 0.34);
+}
+
+.cuadra-preview-frame {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid rgba(198, 255, 51, 0.26);
+    background:
+        radial-gradient(circle at 18% 85%, rgba(125, 57, 235, 0.32) 0%, transparent 56%),
+        radial-gradient(circle at 86% 18%, rgba(198, 255, 51, 0.18) 0%, transparent 52%),
+        #050508;
+    aspect-ratio: 16 / 9;
+    padding: clamp(14px, 2vw, 22px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin-bottom: 22px;
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.68), 0 0 28px rgba(125, 57, 235, 0.18);
+}
+
+.cuadra-preview-inner {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    transition: transform 0.55s var(--ease-expo);
+}
+
+.ecosystem-panel--cuadra:hover .cuadra-preview-inner {
+    transform: scale(1.02);
+}
+
+.cuadra-preview-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.cuadra-brand-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cuadra-brand-lockup svg {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    box-shadow: 0 0 0 1px rgba(198, 255, 51, 0.32);
+    flex-shrink: 0;
+}
+
+.cuadra-brand-title {
+    font-weight: 800;
+    font-size: 1.02rem;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    line-height: 1.05;
+}
+
+.cuadra-brand-sub {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    color: #C6FF33;
+    margin-top: 2px;
+}
+
+.cuadra-status-pill {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(198, 255, 51, 0.14);
+    border: 1px solid rgba(198, 255, 51, 0.38);
+    color: #C6FF33;
+    white-space: nowrap;
+}
+
+.cuadra-ui-cards {
+    display: grid;
+    grid-template-columns: 1.12fr 0.88fr;
+    gap: 10px;
+    align-items: stretch;
+}
+
+.cuadra-mini-card {
+    background: rgba(18, 18, 26, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 12px;
+    padding: 11px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.cuadra-mini-card--accent {
+    border-color: rgba(125, 57, 235, 0.48);
+    background: linear-gradient(155deg, rgba(125, 57, 235, 0.2) 0%, rgba(18, 18, 26, 0.92) 100%);
+}
+
+.cuadra-mini-label {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+    color: #9E9EB5;
+    text-transform: uppercase;
+}
+
+.cuadra-mini-value {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.25;
+}
+
+.cuadra-mini-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 2px;
+}
+
+.cuadra-mini-tag {
+    font-size: 0.64rem;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.86);
+}
+
+.cuadra-mini-tag--lime {
+    background: rgba(198, 255, 51, 0.14);
+    color: #C6FF33;
 }
 
 /* ==========================================================================
@@ -1990,6 +2202,8 @@ video {
     }
 
     .ecosystem-grid,
+    .ecosystem-saas-grid,
+    .ecosystem-panel--portal-wide,
     .funnel-grid {
         grid-template-columns: 1fr;
     }
@@ -2040,6 +2254,14 @@ video {
     .btn-hero-secondary {
         justify-content: center;
         width: 100%;
+    }
+
+    .cuadra-preview-frame {
+        aspect-ratio: auto;
+    }
+
+    .cuadra-ui-cards {
+        grid-template-columns: 1fr;
     }
 
     /* Compact horizontal OPEN PROJECT card on mobile so Hero stays clean and punchy */

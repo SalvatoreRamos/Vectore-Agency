@@ -128,11 +128,28 @@ export async function runB2BDataAlignment() {
             }
         }
 
-        // 4. Normalize legacy RUC 20 copy in SiteConfig singleton
+        // 4. Normalize legacy RUC 20 copy & GIRO 03 SaaS lineup in SiteConfig singleton
         const siteCfg = await SiteConfig.findOne({ key: 'main' });
-        if (siteCfg?.corporate?.rucInfo && /RUC\s*20/i.test(siteCfg.corporate.rucInfo)) {
-            siteCfg.corporate.rucInfo = 'Facturación Electrónica & OS · Confidencialidad (NDA)';
-            await siteCfg.save();
+        if (siteCfg) {
+            let cfgChanged = false;
+            if (siteCfg.corporate?.rucInfo && /RUC\s*20/i.test(siteCfg.corporate.rucInfo)) {
+                siteCfg.corporate.rucInfo = 'Facturación Electrónica & OS · Confidencialidad (NDA)';
+                cfgChanged = true;
+            }
+            if (Array.isArray(siteCfg.corporate?.businessLines)) {
+                for (const line of siteCfg.corporate.businessLines) {
+                    if (
+                        line &&
+                        line.description === 'Plataformas web/desktop, automatización con IA y nuestro ERP propio Vectore Flow.'
+                    ) {
+                        line.description = 'Plataformas web/desktop, automatización con IA y nuestros SaaS propios Vectore Flow y Cuadra.';
+                        cfgChanged = true;
+                    }
+                }
+            }
+            if (cfgChanged) {
+                await siteCfg.save();
+            }
         }
     } catch (err) {
         console.warn('⚠️ B2B data alignment warning:', err.message);

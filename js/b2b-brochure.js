@@ -61,6 +61,21 @@
             isFeatured: true
         },
         {
+            _id: 'case-cuadra-saas',
+            title: 'Cuadra: Gestión de Cartera y Cobranza en Ruta 100% Offline',
+            client: 'Producto Propio Vectore',
+            isWhiteLabel: false,
+            sector: 'Software & Fintech Operativo',
+            location: 'Web / Desktop / Android',
+            category: 'Software B2B',
+            description: 'Plataforma multi-empresa para supervisar rutas y arqueo de caja diaria en oficina, con app Android offline, recibos por WhatsApp e impresión térmica Bluetooth 58 mm.',
+            deliverables: ['App Android Offline', 'Panel Web & Desktop', 'Tickets 58mm & WhatsApp'],
+            thumbnail: 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675"><defs><linearGradient id="g" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#7D39EB"/><stop offset="60%" stop-color="#C6FF33"/></linearGradient></defs><rect width="1200" height="675" fill="#07070B"/><circle cx="980" cy="120" r="260" fill="#7D39EB" opacity="0.22"/><circle cx="220" cy="560" r="240" fill="#C6FF33" opacity="0.12"/><rect x="460" y="165" width="120" height="120" rx="28" fill="#000000" stroke="#C6FF33" stroke-opacity="0.45"/><g transform="translate(476,181) scale(0.52)"><path d="M77.17 72.55l67.86 -9.68 0 -25.16c0,-5.45 -4.45,-9.9 -9.9,-9.9 -31.01,0 -70.77,0 -101.78,0 -5.45,0 -11.36,4.65 -9.9,9.9l12.97 46.42 -12.97 46.42c-1.47,5.25 4.45,9.9 9.9,9.9 31.01,0 70.77,0 101.78,0 5.45,0 9.9,-4.45 9.9,-9.9l0 -25.16 -67.86 -9.68c-5.4,-0.77 -9.9,-2.42 -9.9,-5.39l0 -6.19 0 -6.19c0,-2.97 4.5,-4.62 9.9,-5.39z" fill="url(#g)"/></g><text x="605" y="225" fill="#FFFFFF" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="54">Cuadra</text><text x="607" y="258" fill="#C6FF33" font-family="monospace" font-weight="700" font-size="18" letter-spacing="3">PRÉSTAMOS &amp; COBRANZA</text><text x="600" y="395" text-anchor="middle" fill="#FFFFFF" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="34">Panel Web + App Android 100% Offline</text><text x="600" y="445" text-anchor="middle" fill="#9E9EB5" font-family="Inter,Arial,sans-serif" font-size="22">cuadrape.app · WhatsApp · Impresión Térmica 58 mm · Caja Diaria</text></svg>'),
+            images: [],
+            date: '2026-12-01',
+            isFeatured: true
+        },
+        {
             _id: 'case-3d-packaging',
             title: 'Packaging 3D & Renders CGI para Línea Agroindustrial',
             client: 'Proyecto Confidencial · Agroexportación',
