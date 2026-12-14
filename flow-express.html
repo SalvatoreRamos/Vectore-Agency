@@ -4,41 +4,54 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="description" content="Flow Express — Pedidos rápidos Vectore Flow">
-    <meta name="theme-color" content="#0c0927">
+    <meta name="description" content="Flow Express — Pedidos rápidos e instalaciones en campo Vectore Flow">
+    <meta name="theme-color" content="#000000">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="robots" content="noindex, nofollow">
-    <title>Flow Express ⚡</title>
+    <title>Flow Express ⚡ | Vectore Flow</title>
 
     <!-- PWA Manifest -->
-    <link rel="manifest" href="/manifest-vf.json?v=2">
-    <link rel="icon" type="image/svg+xml" href="/flow-express.svg?v=2">
+    <link rel="manifest" href="/manifest-vf.json?v=3">
+    <link rel="icon" type="image/svg+xml" href="/flow-express.svg?v=3">
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" href="/assets/flow-express-icon-192.png">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 
     <!-- Supabase JS (CDN) -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 
     <!-- Styles -->
-    <link rel="stylesheet" href="flow-express.css">
+    <link rel="stylesheet" href="flow-express.css?v=3">
 </head>
 
 <body>
     <!-- ============================================
-         Login Screen
+         Login / Join Screen
          ============================================ -->
     <div class="fe-login-screen" id="feLoginScreen">
         <div class="fe-login-card">
-            <div class="fe-login-logo">⚡</div>
-            <h1>Flow Express</h1>
-            <p>Pedidos rápidos desde cualquier lugar</p>
+            <div class="fe-login-brand">
+                <img src="/flow-express.svg?v=3" alt="Vectore Flow" class="fe-login-svg">
+            </div>
+            <h1>Vectore Flow</h1>
+            <p>Pedidos rápidos y ruta de instalaciones en campo</p>
 
+            <!-- Auth Mode Toggle -->
+            <div class="fe-auth-tabs" role="tablist">
+                <button type="button" class="fe-auth-tab active" id="feAuthTabLogin" onclick="toggleAuthMode('login')">
+                    Iniciar Sesión
+                </button>
+                <button type="button" class="fe-auth-tab" id="feAuthTabJoin" onclick="toggleAuthMode('join')">
+                    Unirme con Código
+                </button>
+            </div>
+
+            <!-- Login Form -->
             <form class="fe-login-form" id="feLoginForm" onsubmit="handleEmailLogin(event)">
                 <input class="fe-input" type="email" id="feLoginEmail" placeholder="tu@correo.com" required autocomplete="email">
                 <input class="fe-input" type="password" id="feLoginPassword" placeholder="Contraseña" required autocomplete="current-password">
@@ -46,9 +59,41 @@
                 <button type="submit" class="fe-submit-btn" id="feLoginBtn">⚡ Entrar</button>
             </form>
 
+            <!-- Join with Invite Code Form -->
+            <form class="fe-login-form" id="feJoinForm" onsubmit="handleJoinWorkspace(event)" style="display: none;">
+                <input
+                    class="fe-input fe-code-input"
+                    type="text"
+                    id="feJoinCode"
+                    placeholder="CÓDIGO (EJ. A8K3TF)"
+                    maxlength="6"
+                    required
+                    autocomplete="off"
+                    oninput="this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g, '')"
+                >
+
+                <div class="fe-role-picker">
+                    <button type="button" class="fe-role-opt active" data-role="instalador" onclick="selectJoinRole('instalador')">
+                        <span>🔧</span>
+                        <strong>Instalador</strong>
+                    </button>
+                    <button type="button" class="fe-role-opt" data-role="vendedor" onclick="selectJoinRole('vendedor')">
+                        <span>🛒</span>
+                        <strong>Vendedor</strong>
+                    </button>
+                </div>
+
+                <input class="fe-input" type="text" id="feJoinName" placeholder="Tu nombre completo" required autocomplete="name">
+                <input class="fe-input" type="email" id="feJoinEmail" placeholder="tu@correo.com" required autocomplete="email">
+                <input class="fe-input" type="password" id="feJoinPassword" placeholder="Contraseña (mín. 8 caracteres)" minlength="8" required autocomplete="new-password">
+
+                <div class="fe-login-error" id="feJoinError" style="display: none;"></div>
+                <button type="submit" class="fe-submit-btn" id="feJoinBtn">🔧 Unirme al Taller</button>
+            </form>
+
             <div class="fe-login-divider"><span>o</span></div>
 
-            <button class="fe-google-btn" onclick="handleGoogleLogin()">
+            <button type="button" class="fe-google-btn" onclick="handleGoogleLogin()">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
                     <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
                     <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
@@ -67,57 +112,202 @@
         <!-- Header -->
         <header class="fe-header">
             <div class="fe-header-brand">
-                <img src="favicon.png" alt="V">
-                <span>Flow</span>
-                <span class="fe-badge-express">EXPRESS</span>
+                <img src="/flow-express.svg?v=3" alt="Vectore Flow">
+                <div class="fe-brand-meta">
+                    <div class="fe-brand-row">
+                        <span class="fe-brand-title">Flow</span>
+                        <span class="fe-badge-express" id="feHeaderBadge">EXPRESS</span>
+                    </div>
+                    <span class="fe-workspace-name" id="feWorkspaceName">Mi Taller</span>
+                </div>
             </div>
             <div class="fe-header-user">
-                <span id="feUserName"></span>
-                <button class="fe-logout-btn" onclick="handleLogout()">Salir</button>
+                <div class="fe-user-meta">
+                    <span class="fe-user-name" id="feUserName"></span>
+                    <span class="fe-role-badge" id="feRoleBadge"></span>
+                </div>
+                <button type="button" class="fe-logout-btn" onclick="handleLogout()">Salir</button>
             </div>
         </header>
 
+        <!-- Main Mode Tabs (visible for admin / vendedor; hidden for pure instalador) -->
+        <nav class="fe-mode-tabs" id="feModeTabs" style="display: none;">
+            <button type="button" class="fe-mode-tab active" id="feTabExpress" onclick="switchMainMode('express')">
+                <span>⚡ Express</span>
+            </button>
+            <button type="button" class="fe-mode-tab" id="feTabInstall" onclick="switchMainMode('install')">
+                <span>🚚 Instalaciones</span>
+                <span class="fe-tab-badge" id="feInstallPendingBadge" style="display: none;">0</span>
+            </button>
+        </nav>
+
         <!-- Content -->
-        <div class="fe-content">
-            <!-- Quick Order Form -->
-            <div class="fe-form-section">
-                <h1 class="fe-form-title">Nuevo Pedido ⚡</h1>
-                <p class="fe-form-subtitle">Registra en 3 segundos. Después lo procesas en la PC.</p>
+        <main class="fe-content">
+            <!-- VIEW 1: Express Quick Orders -->
+            <section id="feExpressView">
+                <div class="fe-form-section">
+                    <h1 class="fe-form-title">Nuevo Pedido ⚡</h1>
+                    <p class="fe-form-subtitle">Registra en 3 segundos. Después lo procesas en la PC.</p>
 
-                <form class="fe-form" id="feOrderForm" onsubmit="handleCreateOrder(event)">
-                    <div class="fe-field">
-                        <label for="feClientName">Cliente</label>
-                        <input class="fe-input" type="text" id="feClientName" placeholder="Nombre del cliente" required autocomplete="off">
+                    <form class="fe-form" id="feOrderForm" onsubmit="handleCreateOrder(event)">
+                        <div class="fe-field">
+                            <label for="feClientName">Cliente</label>
+                            <input class="fe-input" type="text" id="feClientName" placeholder="Nombre del cliente" required autocomplete="off">
+                        </div>
+
+                        <div class="fe-field">
+                            <label for="feDetail">Detalle del pedido</label>
+                            <textarea class="fe-input" id="feDetail" placeholder="Banner 3x2m, vinil adhesivo..." required rows="2"></textarea>
+                        </div>
+
+                        <div class="fe-field">
+                            <label for="fePrice">Precio</label>
+                            <div class="fe-input-price">
+                                <input class="fe-input" type="number" id="fePrice" placeholder="0.00" required min="0" step="0.01" inputmode="decimal">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="fe-submit-btn" id="feSubmitBtn">⚡ Guardar Pedido</button>
+                    </form>
+                </div>
+
+                <!-- Recent Orders -->
+                <div class="fe-orders-section">
+                    <div class="fe-orders-header">
+                        <h2>Pedidos Recientes</h2>
+                        <span class="fe-count" id="feOrdersCount">—</span>
                     </div>
-
-                    <div class="fe-field">
-                        <label for="feDetail">Detalle del pedido</label>
-                        <textarea class="fe-input" id="feDetail" placeholder="Banner 3x2m, vinil adhesivo..." required rows="2"></textarea>
-                    </div>
-
-                    <div class="fe-field">
-                        <label for="fePrice">Precio</label>
-                        <div class="fe-input-price">
-                            <input class="fe-input" type="number" id="fePrice" placeholder="0.00" required min="0" step="0.01" inputmode="decimal">
+                    <div class="fe-orders-list" id="feOrdersList">
+                        <div class="fe-empty">
+                            <div class="fe-empty-icon">📋</div>
+                            <p>Cargando pedidos...</p>
                         </div>
                     </div>
-
-                    <button type="submit" class="fe-submit-btn" id="feSubmitBtn">⚡ Guardar Pedido</button>
-                </form>
-            </div>
-
-            <!-- Recent Orders -->
-            <div class="fe-orders-section">
-                <div class="fe-orders-header">
-                    <h2>Pedidos Recientes</h2>
-                    <span class="fe-count" id="feOrdersCount">—</span>
                 </div>
-                <div class="fe-orders-list" id="feOrdersList">
+            </section>
+
+            <!-- VIEW 2: Installer Field Console -->
+            <section id="feInstallView" class="fe-install-section" style="display: none;">
+                <div class="fe-install-top">
+                    <div>
+                        <h1 class="fe-form-title">Ruta de Instalación</h1>
+                        <p class="fe-form-subtitle" id="feInstallSubtitle" style="margin-bottom: 0;">Cargando paradas...</p>
+                    </div>
+                    <button type="button" class="fe-refresh-btn" onclick="refreshInstallations()" title="Actualizar ruta">
+                        ↻ Actualizar
+                    </button>
+                </div>
+
+                <div class="fe-subtabs">
+                    <button type="button" class="fe-subtab active" id="feSubTabPending" onclick="switchInstallSubTab('pending')">
+                        Pendientes
+                    </button>
+                    <button type="button" class="fe-subtab" id="feSubTabHistory" onclick="switchInstallSubTab('history')">
+                        Mis Registros
+                    </button>
+                </div>
+
+                <div class="fe-orders-list" id="feInstallPendingList">
                     <div class="fe-empty">
-                        <div class="fe-empty-icon">📋</div>
-                        <p>Cargando pedidos...</p>
+                        <div class="fe-empty-icon">🚚</div>
+                        <p>Cargando instalaciones pendientes...</p>
                     </div>
                 </div>
+
+                <div class="fe-orders-list" id="feInstallHistoryList" style="display: none;"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ============================================
+         Installation Registration Modal / Sheet
+         ============================================ -->
+    <div class="fe-modal-backdrop" id="feInstallModal" style="display: none;" onclick="if(event.target === this) closeInstallModal()">
+        <div class="fe-modal-sheet" role="dialog" aria-modal="true" aria-labelledby="feModalClientName">
+            <div class="fe-modal-header">
+                <div class="fe-modal-title-wrap">
+                    <span class="fe-modal-code" id="feModalOrderCode">VF-0000</span>
+                    <h2 id="feModalClientName">Cliente</h2>
+                    <p id="feModalAddress">Dirección</p>
+                </div>
+                <button type="button" class="fe-modal-close" onclick="closeInstallModal()" aria-label="Cerrar">✕</button>
+            </div>
+
+            <div class="fe-modal-body">
+                <!-- 1. Checklist -->
+                <div class="fe-modal-block">
+                    <div class="fe-block-head">
+                        <span>1. Checklist de Seguridad y Calidad</span>
+                        <button type="button" class="fe-mini-link" onclick="checkAllChecklistItems()">Marcar todo</button>
+                    </div>
+                    <div class="fe-checklist" id="feChecklistContainer"></div>
+                </div>
+
+                <!-- 2. Photos -->
+                <div class="fe-modal-block">
+                    <div class="fe-block-head">
+                        <span>2. Fotos de Instalación (mín. 1)</span>
+                        <span class="fe-muted-counter" id="fePhotoCountLabel">0 / 3</span>
+                    </div>
+                    <input type="file" id="feCameraInput" accept="image/*" capture="environment" style="display: none;" onchange="handleInstallPhotosSelected(event)">
+                    <input type="file" id="feGalleryInput" accept="image/*" multiple style="display: none;" onchange="handleInstallPhotosSelected(event)">
+                    <div class="fe-photo-actions">
+                        <button type="button" class="fe-secondary-btn" onclick="document.getElementById('feCameraInput').click()">
+                            📷 Cámara
+                        </button>
+                        <button type="button" class="fe-secondary-btn" onclick="document.getElementById('feGalleryInput').click()">
+                            🖼️ Galería
+                        </button>
+                    </div>
+                    <div class="fe-photo-grid" id="fePhotoPreviews"></div>
+                </div>
+
+                <!-- 3. GPS -->
+                <div class="fe-modal-block">
+                    <div class="fe-block-head">
+                        <span>3. Ubicación GPS (Opcional)</span>
+                    </div>
+                    <div class="fe-gps-row">
+                        <button type="button" class="fe-secondary-btn" id="feGpsBtn" onclick="captureInstallGps()">
+                            📍 Registrar GPS actual
+                        </button>
+                        <span class="fe-gps-status" id="feGpsStatus">Sin capturar</span>
+                    </div>
+                </div>
+
+                <!-- 4. Receiver + Signature -->
+                <div class="fe-modal-block">
+                    <div class="fe-block-head">
+                        <span>4. Conformidad del Cliente</span>
+                    </div>
+                    <input class="fe-input" type="text" id="feReceiverName" placeholder="Nombre completo de quien recibe *" autocomplete="off">
+
+                    <div class="fe-sig-wrap">
+                        <canvas id="feSignatureCanvas"></canvas>
+                        <span class="fe-sig-placeholder" id="feSigPlaceholder">Firma del cliente aquí</span>
+                        <button type="button" class="fe-sig-clear" onclick="clearSignature()">Limpiar</button>
+                    </div>
+
+                    <label class="fe-confirm-check">
+                        <input type="checkbox" id="feNoSignatureCheck">
+                        <span>Confirmar entrega conforme sin firma en pantalla</span>
+                    </label>
+                </div>
+
+                <!-- 5. Notes -->
+                <div class="fe-modal-block">
+                    <div class="fe-block-head">
+                        <span>5. Observaciones / Saldo cobrado</span>
+                    </div>
+                    <textarea class="fe-input" id="feInstallNotes" rows="2" placeholder="Ej: Se instaló en fachada, se cobró saldo pendiente S/ 120..."></textarea>
+                </div>
+            </div>
+
+            <div class="fe-modal-footer">
+                <button type="button" class="fe-ghost-btn" onclick="closeInstallModal()">Cancelar</button>
+                <button type="button" class="fe-submit-btn fe-modal-submit" id="feFinishInstallBtn" onclick="submitInstallation()">
+                    ✅ Finalizar Instalación
+                </button>
             </div>
         </div>
     </div>
@@ -126,7 +316,7 @@
     <div class="fe-toast" id="feToast"></div>
 
     <!-- Logic -->
-    <script src="flow-express.js"></script>
+    <script src="flow-express.js?v=3"></script>
 </body>
 
 </html>

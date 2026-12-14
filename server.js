@@ -96,6 +96,7 @@ app.use(helmet({
       ],
       "connect-src": [
         "https://ppdirywkrmuexufadekw.supabase.co",
+        "wss://ppdirywkrmuexufadekw.supabase.co",
         "'self'",
         "https://www.googletagmanager.com",
         "https://www.google-analytics.com",

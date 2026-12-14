@@ -1,11 +1,11 @@
 {
     "name": "Flow Express",
     "short_name": "FlowExpress",
-    "description": "Pedidos rápidos desde cualquier lugar",
+    "description": "Pedidos rápidos e instalaciones en campo — Vectore Flow",
     "start_url": "/vf",
     "display": "standalone",
-    "background_color": "#0c0927",
-    "theme_color": "#0c0927",
+    "background_color": "#000000",
+    "theme_color": "#000000",
     "icons": [
         { "src": "/flow-express.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" },
         { "src": "/assets/flow-express-icon-192.png", "sizes": "192x192", "type": "image/png" },
