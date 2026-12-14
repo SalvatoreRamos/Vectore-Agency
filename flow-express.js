@@ -45,6 +45,7 @@ let modalPhotos = []; // Array<{ blob: Blob, previewUrl: string }>
 let modalGps = null; // { lat, lng, accuracy }
 let isSubmittingInstall = false;
 let isStartingRoute = false;
+let isHydratingSession = false;
 
 // Signature pad state
 let sigCtx = null;
@@ -68,13 +69,29 @@ async function initFlowExpress() {
 
     initSignatureCanvasListeners();
 
-    const { data: { session } } = await supabaseClient.auth.getSession();
-    if (session?.user) {
-        await hydrateAuthenticatedSession(session.user);
-    } else {
-        showLogin();
+    const searchParams = new URLSearchParams(window.location.search);
+    const hashRaw = window.location.hash.startsWith('#') ? window.location.hash.substring(1) : window.location.hash;
+    const hashParams = new URLSearchParams(hashRaw);
+
+    const oauthError =
+        searchParams.get('error_description') ||
+        searchParams.get('error') ||
+        hashParams.get('error_description') ||
+        hashParams.get('error');
+
+    const authCode = searchParams.get('code');
+    const hashAccessToken = hashParams.get('access_token');
+    const hashRefreshToken = hashParams.get('refresh_token');
+    const hasOAuthCallback = Boolean(authCode || hashAccessToken);
+
+    const googleBtn = document.querySelector('.fe-google-btn');
+    const originalGoogleBtnHtml = googleBtn ? googleBtn.innerHTML : '';
+    if (hasOAuthCallback && googleBtn) {
+        googleBtn.disabled = true;
+        googleBtn.textContent = 'Conectando con Google...';
     }
 
+    // Register listener BEFORE resolving initial session so OAuth events are never missed
     supabaseClient.auth.onAuthStateChange((event, session) => {
         if (event === 'SIGNED_OUT') {
             teardownRealtime();
@@ -89,23 +106,90 @@ async function initFlowExpress() {
             return;
         }
 
-        if ((event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') && session?.user) {
+        if ((event === 'INITIAL_SESSION' || event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') && session?.user) {
             setTimeout(() => {
                 void hydrateAuthenticatedSession(session.user);
             }, 0);
         }
     });
+
+    try {
+        if (oauthError) {
+            throw new Error(oauthError);
+        }
+
+        let { data: { session }, error: sessionError } = await supabaseClient.auth.getSession();
+        if (sessionError) throw sessionError;
+
+        // Fallback explicit PKCE exchange if detectSessionInUrl did not complete automatically
+        if (!session && authCode && typeof supabaseClient.auth.exchangeCodeForSession === 'function') {
+            const { data, error } = await supabaseClient.auth.exchangeCodeForSession(authCode);
+            if (error) throw error;
+            session = data?.session || null;
+        }
+
+        // Fallback explicit hash token session restore
+        if (!session && hashAccessToken) {
+            const { data, error } = await supabaseClient.auth.setSession({
+                access_token: hashAccessToken,
+                refresh_token: hashRefreshToken || '',
+            });
+            if (error) throw error;
+            session = data?.session || null;
+        }
+
+        if (session?.user) {
+            if (hasOAuthCallback || oauthError) {
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
+            await hydrateAuthenticatedSession(session.user);
+        } else {
+            showLogin();
+        }
+    } catch (err) {
+        console.error('[FlowExpress] OAuth/init error:', err);
+        if (hasOAuthCallback || oauthError) {
+            window.history.replaceState({}, document.title, window.location.pathname);
+        }
+        showLogin();
+        const errorEl = document.getElementById('feLoginError');
+        if (errorEl) {
+            errorEl.textContent = err?.message || 'No se pudo completar el inicio de sesión con Google.';
+            errorEl.style.display = 'block';
+        }
+    } finally {
+        if (googleBtn) {
+            googleBtn.disabled = false;
+            if (hasOAuthCallback && originalGoogleBtnHtml) {
+                googleBtn.innerHTML = originalGoogleBtnHtml;
+            }
+        }
+    }
 }
 
 async function hydrateAuthenticatedSession(user) {
-    const isSameUser = currentUser && currentUser.id === user.id && currentProfile;
-    currentUser = user;
-    if (!isSameUser) {
-        await loadProfile();
-        showApp();
-        subscribeRealtime();
+    if (isHydratingSession) return;
+    isHydratingSession = true;
+    try {
+        const isSameUser = currentUser && currentUser.id === user.id && currentProfile;
+        currentUser = user;
+        if (!isSameUser) {
+            await loadProfile();
+            showApp();
+            subscribeRealtime();
+        }
+        await loadAllRoleData();
+    } catch (err) {
+        console.error('[FlowExpress] Session hydration error:', err);
+        showToast('Error cargando tu perfil: ' + (err?.message || 'reintenta'), 'error');
+        const errorEl = document.getElementById('feLoginError');
+        if (errorEl) {
+            errorEl.textContent = err?.message || 'Error cargando tu perfil.';
+            errorEl.style.display = 'block';
+        }
+    } finally {
+        isHydratingSession = false;
     }
-    await loadAllRoleData();
 }
 
 async function loadProfile() {
@@ -257,6 +341,13 @@ async function handleJoinWorkspace(e) {
 }
 
 async function handleGoogleLogin() {
+    const errorEl = document.getElementById('feLoginError');
+    const googleBtn = document.querySelector('.fe-google-btn');
+    if (errorEl) errorEl.style.display = 'none';
+    if (googleBtn) {
+        googleBtn.disabled = true;
+    }
+
     const { error } = await supabaseClient.auth.signInWithOAuth({
         provider: 'google',
         options: {
@@ -265,9 +356,11 @@ async function handleGoogleLogin() {
     });
 
     if (error) {
-        const errorEl = document.getElementById('feLoginError');
-        errorEl.textContent = error.message || 'Error con Google';
-        errorEl.style.display = 'block';
+        if (googleBtn) googleBtn.disabled = false;
+        if (errorEl) {
+            errorEl.textContent = error.message || 'Error con Google';
+            errorEl.style.display = 'block';
+        }
     }
 }
 
