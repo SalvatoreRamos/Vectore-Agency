@@ -121,7 +121,7 @@
                             d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
                         </path>
                     </svg>
-                    Vectore Flow
+                    Software &amp; Videos
                 </a>
                 <a href="#" class="nav-item" data-section="testimonials">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -669,13 +669,13 @@
             </div>
 
             <!-- ==========================
-                 VECTORE FLOW SECTION 
+                 SOFTWARE & VIDEOS PROMO SECTION
                  ========================== -->
             <div id="flowSection" style="display: none;">
                 <header class="admin-header">
                     <div class="header-left">
-                        <h1>Vectore Flow</h1>
-                        <p>Gestiona los recursos e imágenes para Vectore Flow</p>
+                        <h1>Software &amp; Videos Promo</h1>
+                        <p>Gestiona videos promocionales (.mp4), mockups e imágenes para Vectore Flow, Cuadra y futuros software</p>
                     </div>
                     <button class="btn btn-primary" id="btnAddFlow">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -683,7 +683,7 @@
                             <line x1="12" y1="5" x2="12" y2="19"></line>
                             <line x1="5" y1="12" x2="19" y2="12"></line>
                         </svg>
-                        Subir Imagen
+                        Agregar Video / Recurso
                     </button>
                 </header>
 
@@ -1506,34 +1506,37 @@
         </div>
     </div>
 
-    <!-- Modal: Vectore Flow (Upload) -->
+    <!-- Modal: Software & Videos Promo (Upload) -->
     <div class="modal" id="flowModal">
         <div class="modal-content">
             <div class="modal-header">
-                <h3 id="flowModalTitle">Subir Imagen Flow</h3>
+                <h3 id="flowModalTitle">Agregar Video o Recurso de Software</h3>
                 <button class="modal-close" id="flowModalClose">&times;</button>
             </div>
             <form class="modal-form" id="flowForm">
                 <input type="hidden" id="flowId">
                 <div class="form-group">
                     <label>Título / Referencia</label>
-                    <input type="text" id="fTitle" required placeholder="Ej: Mockup Hero">
+                    <input type="text" id="fTitle" required placeholder="Ej: Video Promo Vectore Flow 16:9">
                 </div>
                 <div class="form-group">
-                    <label>Sección</label>
+                    <label>Proyecto y Ubicación</label>
                     <select id="fSection" required>
-                        <option value="general">General</option>
-                        <option value="hero">Hero</option>
-                        <option value="features">Features</option>
-                        <option value="gallery">Galería</option>
+                        <option value="flow-video">🎬 Video Promocional — Vectore Flow</option>
+                        <option value="cuadra-video">🎬 Video Promocional — Cuadra</option>
+                        <option value="hero">🖼️ Mockup Principal — Vectore Flow</option>
+                        <option value="gallery">🖼️ Galería — Vectore Flow</option>
+                        <option value="cuadra-gallery">🖼️ Galería — Cuadra</option>
+                        <option value="features">⚡ Ícono Feature — Vectore Flow</option>
+                        <option value="general">📦 General</option>
                     </select>
                 </div>
                 <div class="form-group">
-                    <label>Imagen</label>
+                    <label>Video (.mp4 / Cloudinary) o Imagen</label>
                     <div class="file-upload-area">
                         <input type="file" id="fFile" accept="image/*" class="form-control">
-                        <small class="form-hint">O pega un enlace:</small>
-                        <input type="url" id="fUrl" placeholder="https://...">
+                        <small class="form-hint">Para videos promocionales (16:9 MP4), pega directamente el enlace de Cloudinary:</small>
+                        <input type="url" id="fUrl" required placeholder="https://res.cloudinary.com/.../video.mp4">
                     </div>
                 </div>
                 <div class="form-actions">
@@ -1564,8 +1567,8 @@
     <div class="custom-cursor-dot" id="cursorDot"></div>
 
     <script src="confetti.browser.min.js"></script>
-    <script src="api-client.js?v=20261031e"></script>
-    <script src="admin.js?v=20261031e"></script>
+    <script src="api-client.js?v=20261218a"></script>
+    <script src="admin.js?v=20261218a"></script>
     <script src="cursor.js?v=20261031e"></script>
     <!-- Supabase for Express Orders -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>

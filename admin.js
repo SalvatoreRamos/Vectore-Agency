@@ -1125,21 +1125,25 @@ function renderFlowAssets() {
         // Use either _id or id depending on what backend sends
         const assetId = asset._id || asset.id;
 
-        // Ensure image URL is valid
-        const imgUrl = asset.url || 'https://via.placeholder.com/300x200?text=No+Image';
+        // Ensure URL is valid & detect video assets
+        const mediaUrl = asset.url || 'https://via.placeholder.com/300x200?text=No+Media';
+        const isVideo = /\.(mp4|webm|mov|m4v)(\?|$)/i.test(mediaUrl) || /\/video\/upload\//i.test(mediaUrl);
+        const mediaHtml = isVideo
+            ? `<video src="${mediaUrl}" muted playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;background:#000;"></video>`
+            : `<img src="${mediaUrl}" alt="${asset.title}" onerror="this.src='https://via.placeholder.com/300x200?text=Error'">`;
 
         return `
         <div class="admin-product-card flow-card" data-id="${assetId}" data-name="${asset.title}">
             <div class="admin-product-image">
-                <img src="${imgUrl}" alt="${asset.title}" onerror="this.src='https://via.placeholder.com/300x200?text=Error'">
+                ${mediaHtml}
                 <div class="product-protection-overlay"></div>
-                <span class="category-badge digital" style="background: #8655FF;">${asset.section || 'General'}</span>
+                <span class="category-badge digital" style="background: ${isVideo ? '#10B981' : '#8655FF'};">${isVideo ? '🎬 ' : ''}${asset.section || 'General'}</span>
             </div>
             <div class="admin-product-info">
                 <h3 style="margin-bottom: 5px;">${asset.title}</h3>
                 <p style="font-size: 0.8rem; opacity: 0.7; margin-bottom: 10px;">${asset.section}</p>
                 <div class="admin-product-actions">
-                     <button class="btn-copy-flow-url" data-url="${imgUrl}">Copiar URL</button>
+                     <button class="btn-copy-flow-url" data-url="${mediaUrl}">Copiar URL</button>
                     <button class="btn-delete">Eliminar</button>
                 </div>
             </div>
