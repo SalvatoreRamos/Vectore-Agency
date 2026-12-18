@@ -68,7 +68,10 @@ app.use(helmet({
         "https://www.google-analytics.com",
         "https://accounts.google.com/gsi/client",
         "https://accounts.google.com/gsi/",
+        "https://*.culqi.com",
         "https://checkout.culqi.com",
+        "https://checkoutview.culqi.com",
+        "https://secure.culqi.com",
         "https://js.culqi.com",
         "https://3ds.culqi.com",
         "https://my.spline.design",
@@ -82,17 +85,33 @@ app.use(helmet({
         "'self'",
         "'unsafe-inline'",
         "https://accounts.google.com/gsi/style",
-        "https://fonts.googleapis.com"
+        "https://fonts.googleapis.com",
+        "https://*.culqi.com"
       ],
       "worker-src": ["'self'", "blob:"],
       "frame-src": [
         "'self'",
         "https://accounts.google.com/",
+        "https://*.culqi.com",
         "https://checkout.culqi.com",
+        "https://checkoutview.culqi.com",
+        "https://secure.culqi.com",
         "https://3ds.culqi.com",
+        "https://*.cardinalcommerce.com",
         "https://my.spline.design",
         "https://prod.spline.design",
         "https://cdn.spline.design"
+      ],
+      "child-src": [
+        "'self'",
+        "blob:",
+        "https://accounts.google.com/",
+        "https://*.culqi.com",
+        "https://checkoutview.culqi.com"
+      ],
+      "form-action": [
+        "'self'",
+        "https://*.culqi.com"
       ],
       "connect-src": [
         "https://ppdirywkrmuexufadekw.supabase.co",
@@ -106,8 +125,11 @@ app.use(helmet({
         "https://agenciavectore.com",
         "https://www.agenciavectore.com",
         "https://pe.agenciavectore.com",
+        "https://*.culqi.com",
         "https://api.culqi.com",
+        "https://secure.culqi.com",
         "https://checkout.culqi.com",
+        "https://checkoutview.culqi.com",
         "https://3ds.culqi.com",
         "https://my.spline.design",
         "https://prod.spline.design",
