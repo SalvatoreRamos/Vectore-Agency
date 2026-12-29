@@ -13,35 +13,35 @@
 
     const WHATSAPP_NUMBER = '51950699910';
 
-    // 100% Real Cloudinary Portfolio Items (Zero Stock Photos)
+    // Mela (New York) is featured ONCE in the /wraps Hero; clicking it opens all 3 views in lightbox
+    const HERO_FEATURED_WRAP = {
+        id: 'mela-ny-van',
+        title: 'Mela Watermelon Water — Commercial Van',
+        subtitle: 'New York, US · Delivered for NY Wrapz',
+        photos: [
+            {
+                url: 'https://res.cloudinary.com/ddyrdetvm/image/upload/v1769713494/vectore-agency/ovymojmhdnudfmhsdojx.avif',
+                caption: 'Mela Watermelon Water — 4-Angle Full Van Wrap (New York, NY Wrapz)'
+            },
+            {
+                url: 'https://res.cloudinary.com/ddyrdetvm/image/upload/v1769713494/vectore-agency/x2cplpiknuk9rgbpzmcj.avif',
+                caption: 'Mela Van — Side Elevation & Print-Ready Panel Flow'
+            },
+            {
+                url: 'https://res.cloudinary.com/ddyrdetvm/image/upload/v1769713486/vectore-agency/qyolff5pz5oyiej4ojbz.avif',
+                caption: 'Mela Watermelon Water — Commercial Brand Concept'
+            }
+        ]
+    };
+
+    const MELA_DEDUP_IDS = new Set([
+        'qyolff5pz5oyiej4ojbz',
+        'x2cplpiknuk9rgbpzmcj',
+        'ovymojmhdnudfmhsdojx'
+    ]);
+
+    // Gallery shows non-duplicate wrap projects + automatically loads new wrap projects uploaded in Admin
     const BASE_WRAP_ITEMS = [
-        {
-            id: 'mela-main',
-            title: 'Mela Watermelon Water — Commercial Van',
-            subtitle: 'New York, US · Delivered for NY Wrapz',
-            description: 'Full commercial van wrap designed for high-visibility beverage distribution across New York routes. Delivered on 1:1 print-ready panels.',
-            tag: 'FEATURED · NEW YORK',
-            image: 'https://res.cloudinary.com/ddyrdetvm/image/upload/v1769713486/vectore-agency/qyolff5pz5oyiej4ojbz.avif',
-            featured: true
-        },
-        {
-            id: 'mela-side',
-            title: 'Mela Van — Side Elevation & Panel Flow',
-            subtitle: 'New York, US · Print-Ready Layout',
-            description: 'Precision typography and seam placement around sliding doors, wheel wells, and body recesses.',
-            tag: 'DETAIL VIEW',
-            image: 'https://res.cloudinary.com/ddyrdetvm/image/upload/v1769713494/vectore-agency/x2cplpiknuk9rgbpzmcj.avif',
-            featured: false
-        },
-        {
-            id: 'mela-angle',
-            title: 'Mela Van — Full-Body Brand Consistency',
-            subtitle: 'New York, US · Ready to Print',
-            description: 'Balanced color contrast and clean rear/side readability built for moving traffic.',
-            tag: 'ANGLE VIEW',
-            image: 'https://res.cloudinary.com/ddyrdetvm/image/upload/v1769713494/vectore-agency/ovymojmhdnudfmhsdojx.avif',
-            featured: false
-        },
         {
             id: 'fleet-partial',
             title: 'Commercial Fleet — Partial Vinyl Wrap',
@@ -49,6 +49,12 @@
             description: 'Cost-effective high-impact partial wrap layout optimized to minimize material waste and speed up installation.',
             tag: 'PARTIAL WRAP',
             image: 'https://res.cloudinary.com/ddyrdetvm/image/upload/v1793476559/vectore-agency/nuebci2oonsiwjbe4gmt.avif',
+            photos: [
+                {
+                    url: 'https://res.cloudinary.com/ddyrdetvm/image/upload/v1793476559/vectore-agency/nuebci2oonsiwjbe4gmt.avif',
+                    caption: 'Commercial Fleet — Partial Vinyl Wrap'
+                }
+            ],
             featured: false
         },
         {
@@ -58,12 +64,19 @@
             description: 'Aggressive panel-matched contour design engineered for tight curves and multi-piece fairing installation.',
             tag: 'MOTO WRAP',
             image: 'https://res.cloudinary.com/ddyrdetvm/image/upload/v1769638416/vectore-agency/qdfzwge8tufb2panywyu.avif',
+            photos: [
+                {
+                    url: 'https://res.cloudinary.com/ddyrdetvm/image/upload/v1769638416/vectore-agency/qdfzwge8tufb2panywyu.avif',
+                    caption: 'Custom Full Motorcycle Wrap'
+                }
+            ],
             featured: false
         }
     ];
 
     const state = {
         gallery: [...BASE_WRAP_ITEMS],
+        lightboxSlides: [],
         lightboxIdx: 0
     };
 
@@ -112,13 +125,18 @@
         const grid = document.getElementById('wrapsGalleryGrid');
         if (!grid) return;
 
-        grid.innerHTML = state.gallery.map((item, idx) => `
-            <article class="wrap-card ${item.featured ? 'wrap-card--featured' : ''}"
-                data-wrap-idx="${idx}" role="button" tabindex="0">
+        grid.classList.toggle('wraps-gallery-grid--two', state.gallery.length === 2);
+
+        grid.innerHTML = state.gallery.map((item, idx) => {
+            const count = Array.isArray(item.photos) ? item.photos.length : 1;
+            const footerLabel = count > 1 ? `Inspect ${count} Views` : 'Inspect Full View';
+            return `
+            <article class="wrap-card" data-wrap-idx="${idx}" role="button" tabindex="0">
                 <div class="wrap-card__media">
-                    <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="${idx === 0 ? 'eager' : 'lazy'}">
+                    <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy">
                     <div class="wrap-card__badges">
                         <span class="badge-pill badge-pill--cat">${escapeHtml(item.tag)}</span>
+                        ${count > 1 ? `<span class="badge-pill badge-pill--cat">${count} PHOTOS</span>` : ''}
                     </div>
                 </div>
                 <div class="wrap-card__body">
@@ -128,15 +146,16 @@
                         <p class="wrap-card__desc">${escapeHtml(item.description)}</p>
                     </div>
                     <div class="wrap-card__footer">
-                        <span>Inspect Full View</span>
+                        <span>${footerLabel}</span>
                         <span>↗</span>
                     </div>
                 </div>
             </article>
-        `).join('');
+        `;
+        }).join('');
 
         grid.querySelectorAll('[data-wrap-idx]').forEach((el) => {
-            const open = () => openLightbox(Number(el.getAttribute('data-wrap-idx')));
+            const open = () => openProjectLightbox(Number(el.getAttribute('data-wrap-idx')));
             el.addEventListener('click', open);
             el.addEventListener('keydown', (e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
@@ -159,23 +178,42 @@
                 const text = `${p.category || ''} ${p.title || ''} ${p.description || ''} ${p.client || ''}`.toLowerCase();
                 if (!/wrap|vehicul|van|truck|fleet|moto|rotul/.test(text)) return;
 
-                const urls = [
+                const rawUrls = [
                     p.thumbnail,
                     ...(Array.isArray(p.images) ? p.images.map(img => (typeof img === 'string' ? img : img?.url)) : [])
                 ].filter(Boolean);
 
-                urls.forEach((url) => {
-                    if (/images\.unsplash\.com/i.test(url) || seenUrls.has(url)) return;
-                    seenUrls.add(url);
-                    state.gallery.push({
-                        id: `${p._id}-${seenUrls.size}`,
-                        title: p.title || 'Commercial Wrap Project',
-                        subtitle: `${p.location || 'International'} · ${p.publicClientLabel || p.client || 'White-Label'}`,
-                        description: p.description || 'Custom commercial vehicle wrap design delivered print-ready.',
-                        tag: (p.category || 'WRAP PROJECT').toUpperCase(),
-                        image: url,
-                        featured: false
-                    });
+                // Skip Mela since it is already featured once in the Hero showcase
+                const isMela = /mela|ny wrapz/.test(text) || rawUrls.some((u) => {
+                    for (const id of MELA_DEDUP_IDS) {
+                        if (u.includes(id)) return true;
+                    }
+                    return false;
+                });
+                if (isMela) return;
+
+                const uniqueUrls = [];
+                rawUrls.forEach((u) => {
+                    if (!u || /images\.unsplash\.com/i.test(u) || uniqueUrls.includes(u)) return;
+                    uniqueUrls.push(u);
+                });
+                if (!uniqueUrls.length || seenUrls.has(uniqueUrls[0])) return;
+
+                uniqueUrls.forEach(u => seenUrls.add(u));
+                const title = p.title || 'Commercial Wrap Project';
+                const subtitle = `${p.location || 'International'} · ${p.publicClientLabel || p.client || 'White-Label'}`;
+                state.gallery.unshift({
+                    id: String(p._id || `wrap-${seenUrls.size}`),
+                    title,
+                    subtitle,
+                    description: p.description || 'Custom commercial vehicle wrap design delivered print-ready.',
+                    tag: (p.category || 'WRAP PROJECT').toUpperCase(),
+                    image: uniqueUrls[0],
+                    photos: uniqueUrls.map((u, i) => ({
+                        url: u,
+                        caption: uniqueUrls.length > 1 ? `${title} (${i + 1}/${uniqueUrls.length})` : title
+                    })),
+                    featured: false
                 });
             });
 
@@ -185,22 +223,60 @@
         }
     }
 
-    function openLightbox(idx) {
+    function openLightboxWithSlides(slides, startIdx = 0) {
         const box = document.getElementById('wrapLightbox');
-        const img = document.getElementById('wrapLightboxImg');
-        const cap = document.getElementById('wrapLightboxCaption');
-        if (!box || !img || !state.gallery.length) return;
-
-        state.lightboxIdx = (idx + state.gallery.length) % state.gallery.length;
-        const item = state.gallery[state.lightboxIdx];
-        img.src = item.image;
-        img.alt = item.title;
-        if (cap) {
-            cap.innerHTML = `<strong>${escapeHtml(item.title)}</strong><span>${escapeHtml(item.subtitle)}</span>`;
-        }
+        if (!box || !slides.length) return;
+        state.lightboxSlides = slides;
+        state.lightboxIdx = (startIdx + slides.length) % slides.length;
+        renderLightboxSlide();
         box.classList.add('is-open');
         box.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
+    }
+
+    function renderLightboxSlide() {
+        const img = document.getElementById('wrapLightboxImg');
+        const cap = document.getElementById('wrapLightboxCaption');
+        const prevBtn = document.getElementById('wrapLightboxPrev');
+        const nextBtn = document.getElementById('wrapLightboxNext');
+        const slides = state.lightboxSlides;
+        if (!img || !slides.length) return;
+
+        const slide = slides[state.lightboxIdx];
+        img.src = slide.url;
+        img.alt = slide.caption || slide.title || 'Commercial vehicle wrap';
+        if (cap) {
+            const counter = slides.length > 1 ? ` · ${state.lightboxIdx + 1} / ${slides.length}` : '';
+            cap.innerHTML = `<strong>${escapeHtml(slide.caption || slide.title)}</strong><span>${escapeHtml(slide.subtitle || '')}${counter}</span>`;
+        }
+        const showNav = slides.length > 1;
+        if (prevBtn) prevBtn.style.display = showNav ? 'grid' : 'none';
+        if (nextBtn) nextBtn.style.display = showNav ? 'grid' : 'none';
+    }
+
+    function openProjectLightbox(projectIdx) {
+        const item = state.gallery[projectIdx];
+        if (!item) return;
+        if (Array.isArray(item.photos) && item.photos.length > 1) {
+            openLightboxWithSlides(
+                item.photos.map(ph => ({ url: ph.url, caption: ph.caption, subtitle: item.subtitle })),
+                0
+            );
+            return;
+        }
+        // Single-photo card: allow stepping across all gallery projects
+        const allSlides = state.gallery.map(g => ({
+            url: g.image,
+            caption: g.title,
+            subtitle: g.subtitle
+        }));
+        openLightboxWithSlides(allSlides, projectIdx);
+    }
+
+    function stepLightbox(delta) {
+        if (!state.lightboxSlides.length) return;
+        state.lightboxIdx = (state.lightboxIdx + delta + state.lightboxSlides.length) % state.lightboxSlides.length;
+        renderLightboxSlide();
     }
 
     function closeLightbox() {
@@ -215,13 +291,27 @@
         const box = document.getElementById('wrapLightbox');
         if (!box) return;
 
+        const heroShowcase = document.getElementById('heroMelaShowcase');
+        if (heroShowcase) {
+            heroShowcase.addEventListener('click', () => {
+                openLightboxWithSlides(
+                    HERO_FEATURED_WRAP.photos.map(ph => ({
+                        url: ph.url,
+                        caption: ph.caption,
+                        subtitle: HERO_FEATURED_WRAP.subtitle
+                    })),
+                    0
+                );
+            });
+        }
+
         const closeBtn = document.getElementById('wrapLightboxClose');
         const prevBtn = document.getElementById('wrapLightboxPrev');
         const nextBtn = document.getElementById('wrapLightboxNext');
 
         if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
-        if (prevBtn) prevBtn.addEventListener('click', () => openLightbox(state.lightboxIdx - 1));
-        if (nextBtn) nextBtn.addEventListener('click', () => openLightbox(state.lightboxIdx + 1));
+        if (prevBtn) prevBtn.addEventListener('click', () => stepLightbox(-1));
+        if (nextBtn) nextBtn.addEventListener('click', () => stepLightbox(1));
 
         box.addEventListener('click', (e) => {
             if (e.target === box) closeLightbox();
@@ -230,8 +320,8 @@
         document.addEventListener('keydown', (e) => {
             if (!box.classList.contains('is-open')) return;
             if (e.key === 'Escape') closeLightbox();
-            if (e.key === 'ArrowLeft') openLightbox(state.lightboxIdx - 1);
-            if (e.key === 'ArrowRight') openLightbox(state.lightboxIdx + 1);
+            if (e.key === 'ArrowLeft') stepLightbox(-1);
+            if (e.key === 'ArrowRight') stepLightbox(1);
         });
     }
 
