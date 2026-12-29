@@ -219,15 +219,16 @@ const LEGACY_SINGLE_HOP_REDIRECTS = new Map([
   ['/index2.html', '/'],
   ['/pe', '/'],
   ['/es', '/'],
-  ['/en', '/'],
-  ['/catalogo', '/#taller'],
-  ['/catalogo.html', '/#taller'],
+  ['/catalogo', '/#produccion'],
+  ['/catalogo.html', '/#produccion'],
   ['/checkout', '/#cotizar'],
   ['/checkout.html', '/#cotizar'],
   ['/flow-express.html', '/vf']
 ]);
 
 const CLEAN_HTML_PAGES = new Set([
+  '/en.html',
+  '/wraps.html',
   '/software.html',
   '/terminos.html',
   '/privacidad.html',
@@ -327,12 +328,22 @@ app.get('/api/health', (req, res) => {
 // Unified Corporate Page Routes
 // ===================================
 
-// Main Unified Corporate Brochure
+// Main Unified Corporate Brochure (Spanish)
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
 
-// Vectore Flow SaaS Page
+// International English Landing Page
+app.get('/en', (req, res) => {
+  res.sendFile(path.join(__dirname, 'en.html'));
+});
+
+// International Vehicle Wraps Portfolio & Pitch Page
+app.get('/wraps', (req, res) => {
+  res.sendFile(path.join(__dirname, 'wraps.html'));
+});
+
+// Vectore Flow & Cuadra Software Hub
 app.get('/software', (req, res) => {
   res.sendFile(path.join(__dirname, 'software.html'));
 });

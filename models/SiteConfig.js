@@ -1,32 +1,29 @@
 import mongoose from 'mongoose';
 
 const DEFAULT_SECTORS = [
-    { id: 'malls', name: 'Centros Comerciales & Retail', subtitle: '', icon: 'building', isActive: true, order: 1 },
-    { id: 'government', name: 'Entidades del Estado', subtitle: '', icon: 'landmark', isActive: true, order: 2 },
-    { id: 'cinema', name: 'Cines & Entretenimiento', subtitle: '', icon: 'film', isActive: true, order: 3 },
-    { id: 'wholesale', name: 'Distribuidoras Mayoristas', subtitle: '', icon: 'truck', isActive: true, order: 4 },
-    { id: 'agro', name: 'Agroindustria & Exportación', subtitle: '', icon: 'leaf', isActive: true, order: 5 },
-    { id: 'banking', name: 'Banca & Finanzas', subtitle: '', icon: 'shield', isActive: true, order: 6 },
-    { id: 'health', name: 'Clínicas & Salud', subtitle: '', icon: 'activity', isActive: true, order: 7 },
-    { id: 'automotive', name: 'Automotriz & Flotas', subtitle: '', icon: 'compass', isActive: true, order: 8 },
-    { id: 'realestate', name: 'Inmobiliarias & Hotelería', subtitle: '', icon: 'layers', isActive: true, order: 9 }
+    { id: 'food', name: 'Gastronomía & Restaurantes', subtitle: '', icon: 'layers', isActive: true, order: 1 },
+    { id: 'wraps', name: 'Vehicle Wraps (EE. UU. & Perú)', subtitle: '', icon: 'truck', isActive: true, order: 2 },
+    { id: 'tourism', name: 'Turismo & Experiencias', subtitle: '', icon: 'compass', isActive: true, order: 3 },
+    { id: 'retail', name: 'Comercio Local & Retail', subtitle: '', icon: 'building', isActive: true, order: 4 },
+    { id: 'whitelabel', name: 'Marca Blanca · Agencias de Lima', subtitle: '', icon: 'shield', isActive: true, order: 5 },
+    { id: 'software', name: 'Software Operativo & SaaS', subtitle: '', icon: 'activity', isActive: true, order: 6 }
 ];
 
 const DEFAULT_BUSINESS_LINES = [
     {
-        code: 'GIRO 01 · PUBLICIDAD',
-        title: 'Publicidad & Ejecución BTL',
-        description: 'Producción en planta propia, rotulación e instalación en Pucallpa para marcas nacionales.'
+        code: 'ESPECIALIDAD 01 · PRODUCCIÓN LOCAL',
+        title: 'Producción Local & Marca Blanca',
+        description: 'Producción en Pucallpa con talleres aliados bajo un solo responsable, cero flete desde Lima y reporte en campo.'
     },
     {
-        code: 'GIRO 02 · ARQUITECTURA',
-        title: 'Arquitectura Comercial & 3D',
-        description: 'Stands, islas retail, interiorismo corporativo y packaging 3D fotorrealista.'
+        code: 'ESPECIALIDAD 02 · DISEÑO & WRAPS',
+        title: 'Branding & Vehicle Wraps (Perú / EE. UU.)',
+        description: 'Diseño comercial, identidad visual y wraps vehiculares listos para imprimir para talleres en Estados Unidos y Perú.'
     },
     {
-        code: 'GIRO 03 · SOFTWARE',
-        title: 'Software a Medida & IA',
-        description: 'Plataformas web/desktop, automatización con IA y nuestros SaaS propios Vectore Flow y Cuadra.'
+        code: 'ESPECIALIDAD 03 · SOFTWARE',
+        title: 'Software Propio & Sistemas Operativos',
+        description: 'Plataformas SaaS propias (Vectore Flow y Cuadra) y software operativo web/desktop a medida.'
     }
 ];
 
@@ -77,22 +74,22 @@ const siteConfigSchema = new mongoose.Schema({
         badgeText: {
             type: String,
             trim: true,
-            default: 'PUBLICIDAD & BTL EN PERÚ · PACKAGING 3D & SOFTWARE GLOBAL'
+            default: 'PRODUCCIÓN LOCAL PUCALLPA · VEHICLE WRAPS EE. UU. · SOFTWARE'
         },
         headlineLine1: {
             type: String,
             trim: true,
-            default: 'Ejecutamos tus despliegues BTL en Pucallpa'
+            default: 'Diseño comercial,'
         },
         headlineHighlight: {
             type: String,
             trim: true,
-            default: 'y creamos publicidad, diseño especializado, packaging 3D y software a medida.'
+            default: 'wraps vehiculares y ejecución local bajo un solo responsable.'
         },
         subtitle: {
             type: String,
             trim: true,
-            default: 'Taller propio para marcas de Lima y todo el Perú, junto con diseño publicitario, visualización 3D y software para empresas a nivel internacional.'
+            default: 'Producción local en Pucallpa con talleres aliados bajo un solo responsable (cero flete desde Lima), diseño de wraps para EE. UU. y software propio.'
         },
         primaryCtaText: {
             type: String,
@@ -106,7 +103,7 @@ const siteConfigSchema = new mongoose.Schema({
         },
         floatingCard: {
             enabled: { type: Boolean, default: true },
-            label: { type: String, trim: true, default: 'OPEN PROJECT' },
+            label: { type: String, trim: true, default: 'CASO RECIENTE' },
             mode: { type: String, enum: ['latest', 'manual'], default: 'latest' },
             projectId: { type: mongoose.Schema.Types.ObjectId, ref: 'Project', default: null }
         }
@@ -129,7 +126,7 @@ const siteConfigSchema = new mongoose.Schema({
         email: {
             type: String,
             trim: true,
-            default: 'agenciavectore@gmail.com'
+            default: 'contacto@agenciavectore.com'
         },
         address: {
             type: String,
@@ -152,4 +149,3 @@ const siteConfigSchema = new mongoose.Schema({
 
 export { DEFAULT_SECTORS, DEFAULT_BUSINESS_LINES };
 export default mongoose.model('SiteConfig', siteConfigSchema);
-

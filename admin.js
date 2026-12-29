@@ -882,10 +882,10 @@ function renderProducts() {
         const scopeColor = (product.scope === 'global') ? '#2563eb' : '#16a34a';
         const currencySymbol = (product.currency === 'USD') ? '$' : 'S/';
 
-        // Override price display: hide fixed retail prices when 0/unset (In-House B2B mode)
+        // Override price display: hide fixed retail prices when 0/unset (Producción Local B2B mode)
         const priceDisplayFinal = (product.price && Number(product.price) > 0)
             ? `Ref. Interna: ${currencySymbol} ${product.price} / ${product.unit || 'unid.'}`
-            : 'Cotización Corporativa (In-House)';
+            : 'Cotización Corporativa (Producción Local)';
 
         return `
         <div class="admin-product-card admin-card--catalog" data-id="${productId}" data-name="${product.name}">
@@ -2108,7 +2108,7 @@ function syncHeroLivePreview() {
         `${h1 || 'Ejecutamos tus despliegues BTL en Pucallpa'} ${h2 || 'y creamos publicidad, diseño especializado, packaging 3D y software a medida.'}`.trim(),
         ''
     );
-    setTxt('scPrevSub', sub, 'Taller propio para marcas de Lima y todo el Perú.');
+    setTxt('scPrevSub', sub, 'Producción local con talleres aliados en Pucallpa, un solo responsable.');
     setTxt('scPrevBtn1', btn1 ? `${btn1} →` : '', 'Cotizar proyecto →');
     setTxt('scPrevBtn2', btn2, 'Ver portafolio');
     setTxt('scPrevFloatLabel', floatLabel, 'OPEN PROJECT');
@@ -2160,7 +2160,7 @@ async function fetchAndRenderSiteConfig() {
         const corp = cfg.corporate || {};
         setVal('scWhatsappNumber', corp.whatsappNumber || '51950699910');
         setVal('scPhoneDisplay', corp.phoneDisplay || '+51 950 699 910');
-        setVal('scCorpEmail', corp.email || 'agenciavectore@gmail.com');
+        setVal('scCorpEmail', corp.email || 'contacto@agenciavectore.com');
         setVal('scCorpAddress', corp.address || '');
         setVal('scCorpRucInfo', corp.rucInfo || '');
 
@@ -2316,7 +2316,7 @@ function collectAdminSectors() {
                 corporate: {
                     whatsappNumber: document.getElementById('scWhatsappNumber')?.value || '51950699910',
                     phoneDisplay: document.getElementById('scPhoneDisplay')?.value || '+51 950 699 910',
-                    email: document.getElementById('scCorpEmail')?.value || 'agenciavectore@gmail.com',
+                    email: document.getElementById('scCorpEmail')?.value || 'contacto@agenciavectore.com',
                     address: document.getElementById('scCorpAddress')?.value || '',
                     rucInfo: document.getElementById('scCorpRucInfo')?.value || ''
                 }

@@ -10,105 +10,94 @@
     const VECTORE_FLOW_DEFAULT_IMAGE = 'https://res.cloudinary.com/ddyrdetvm/image/upload/v1786081269/vectore-agency/xmtxp0blh5x6ftrx0ah1.avif';
 
     // =========================================================================
-    // CURATED FALLBACK DATA (Concise & Scannable)
+    // CURATED FALLBACK DATA (100% Real Cloudinary Assets, Zero Stock Photos)
     // =========================================================================
     const FALLBACK_SECTORS = [
-        { id: 'malls', name: 'Centros Comerciales & Retail', subtitle: '', icon: 'building', isActive: true, order: 1 },
-        { id: 'government', name: 'Entidades del Estado', subtitle: '', icon: 'landmark', isActive: true, order: 2 },
-        { id: 'cinema', name: 'Cines & Entretenimiento', subtitle: '', icon: 'film', isActive: true, order: 3 },
-        { id: 'wholesale', name: 'Distribuidoras Mayoristas', subtitle: '', icon: 'truck', isActive: true, order: 4 },
-        { id: 'agro', name: 'Agroindustria & Exportación', subtitle: '', icon: 'leaf', isActive: true, order: 5 },
-        { id: 'banking', name: 'Banca & Finanzas', subtitle: '', icon: 'shield', isActive: true, order: 6 },
-        { id: 'health', name: 'Clínicas & Salud', subtitle: '', icon: 'activity', isActive: true, order: 7 },
-        { id: 'automotive', name: 'Automotriz & Flotas', subtitle: '', icon: 'compass', isActive: true, order: 8 },
-        { id: 'realestate', name: 'Inmobiliarias & Hotelería', subtitle: '', icon: 'layers', isActive: true, order: 9 }
+        { id: 'food', name: 'Gastronomía & Restaurantes', subtitle: '', icon: 'layers', isActive: true, order: 1 },
+        { id: 'wraps', name: 'Vehicle Wraps (EE. UU. & Perú)', subtitle: '', icon: 'truck', isActive: true, order: 2 },
+        { id: 'tourism', name: 'Turismo & Experiencias', subtitle: '', icon: 'compass', isActive: true, order: 3 },
+        { id: 'retail', name: 'Comercio Local & Retail', subtitle: '', icon: 'building', isActive: true, order: 4 },
+        { id: 'whitelabel', name: 'Marca Blanca · Agencias de Lima', subtitle: '', icon: 'shield', isActive: true, order: 5 },
+        { id: 'software', name: 'Software Operativo & SaaS', subtitle: '', icon: 'activity', isActive: true, order: 6 }
     ];
 
     const FALLBACK_CASES = [
         {
-            _id: 'case-btl-retail',
-            title: 'Despliegue Retail & Corpóreos LED en Centro Comercial',
-            client: 'Marca Blanca · Agencia BTL Lima',
-            isWhiteLabel: true,
-            publicClientLabel: 'Marca Blanca · Agencia BTL Lima',
-            sector: 'Centros Comerciales',
-            location: 'Pucallpa',
-            category: 'Ejecución BTL',
-            description: 'Fabricación local de estructuras, viniles de alto tránsito y montaje nocturno certificado sin flete desde Lima.',
-            deliverables: ['Gran Formato UV', 'Corpóreo LED', 'Montaje Nocturno'],
-            thumbnail: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1200&q=80',
-            images: [
-                { url: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1400&q=85', caption: 'Montaje estructural e iluminación en sala comercial.' }
-            ],
-            date: '2026-09-15',
-            isFeatured: true
-        },
-        {
-            _id: 'case-vectore-flow',
-            title: 'Vectore Flow: ERP para Imprentas, Talleres y Agencias',
-            client: 'Producto Propio Vectore',
+            _id: 'case-mela-van',
+            title: 'Van',
+            client: 'Mela Watermelon Water',
             isWhiteLabel: false,
-            sector: 'Software & SaaS',
-            location: 'Cloud / Desktop',
-            category: 'Software B2B',
-            description: 'Plataforma propia para cotizar por m², controlar órdenes de trabajo en taller, kárdex de sustratos y finanzas.',
-            deliverables: ['App Desktop & Web', 'Cotizador al Milímetro', 'SSO Google'],
-            thumbnail: VECTORE_FLOW_DEFAULT_IMAGE,
+            publicClientLabel: 'NY Wrapz',
+            sector: 'Vehicle Wraps',
+            location: 'New York, US.',
+            category: 'Branding Vehicular',
+            description: 'Rotulación integral en vinil vehicular UV para visibilidad de marca en ruta mayorista y puntos de venta.',
+            deliverables: ['Plantilla 1:1', 'Diseño Vehicular', 'Pre-prensa'],
+            thumbnail: 'https://res.cloudinary.com/ddyrdetvm/image/upload/v1769713486/vectore-agency/qyolff5pz5oyiej4ojbz.avif',
             images: [
-                { url: VECTORE_FLOW_DEFAULT_IMAGE, caption: 'Identidad oficial del ecosistema Vectore Flow.' }
+                { url: 'https://res.cloudinary.com/ddyrdetvm/image/upload/v1769713494/vectore-agency/x2cplpiknuk9rgbpzmcj.avif', caption: 'Vista lateral — Mela Watermelon Water (New York).' },
+                { url: 'https://res.cloudinary.com/ddyrdetvm/image/upload/v1769713494/vectore-agency/ovymojmhdnudfmhsdojx.avif', caption: 'Detalle de integración sobre carrocería.' }
             ],
-            date: '2026-10-01',
+            date: '2026-01-29',
             isFeatured: true
         },
         {
-            _id: 'case-cuadra-saas',
-            title: 'Cuadra: Gestión de Cartera y Cobranza en Ruta 100% Offline',
-            client: 'Producto Propio Vectore',
+            _id: 'case-mati-cafe',
+            title: 'Marinera',
+            client: 'Mati Café',
             isWhiteLabel: false,
-            sector: 'Software & Fintech Operativo',
-            location: 'Web / Desktop / Android',
-            category: 'Software B2B',
-            description: 'Plataforma multi-empresa para supervisar rutas y arqueo de caja diaria en oficina, con app Android offline, recibos por WhatsApp e impresión térmica Bluetooth 58 mm.',
-            deliverables: ['App Android Offline', 'Panel Web & Desktop', 'Tickets 58mm & WhatsApp'],
-            thumbnail: 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675"><defs><linearGradient id="g" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#7D39EB"/><stop offset="60%" stop-color="#C6FF33"/></linearGradient></defs><rect width="1200" height="675" fill="#07070B"/><circle cx="980" cy="120" r="260" fill="#7D39EB" opacity="0.22"/><circle cx="220" cy="560" r="240" fill="#C6FF33" opacity="0.12"/><rect x="460" y="165" width="120" height="120" rx="28" fill="#000000" stroke="#C6FF33" stroke-opacity="0.45"/><g transform="translate(476,181) scale(0.52)"><path d="M77.17 72.55l67.86 -9.68 0 -25.16c0,-5.45 -4.45,-9.9 -9.9,-9.9 -31.01,0 -70.77,0 -101.78,0 -5.45,0 -11.36,4.65 -9.9,9.9l12.97 46.42 -12.97 46.42c-1.47,5.25 4.45,9.9 9.9,9.9 31.01,0 70.77,0 101.78,0 5.45,0 9.9,-4.45 9.9,-9.9l0 -25.16 -67.86 -9.68c-5.4,-0.77 -9.9,-2.42 -9.9,-5.39l0 -6.19 0 -6.19c0,-2.97 4.5,-4.62 9.9,-5.39z" fill="url(#g)"/></g><text x="605" y="225" fill="#FFFFFF" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="54">Cuadra</text><text x="607" y="258" fill="#C6FF33" font-family="monospace" font-weight="700" font-size="18" letter-spacing="3">PRÉSTAMOS &amp; COBRANZA</text><text x="600" y="395" text-anchor="middle" fill="#FFFFFF" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="34">Panel Web + App Android 100% Offline</text><text x="600" y="445" text-anchor="middle" fill="#9E9EB5" font-family="Inter,Arial,sans-serif" font-size="22">cuadrape.app · WhatsApp · Impresión Térmica 58 mm · Caja Diaria</text></svg>'),
-            images: [],
-            date: '2026-12-01',
-            isFeatured: true
-        },
-        {
-            _id: 'case-3d-packaging',
-            title: 'Packaging 3D & Renders CGI para Línea Agroindustrial',
-            client: 'Proyecto Confidencial · Agroexportación',
-            isWhiteLabel: true,
-            publicClientLabel: 'Proyecto Confidencial · Agroexportación',
-            sector: 'Agroindustria',
-            location: 'Lima / Ucayali',
-            category: 'Packaging 3D',
-            description: 'Modelado 3D de envases, acabados metalizados fotorrealistas y artes finales calibrados para imprenta industrial.',
-            deliverables: ['Render 3D 4K', 'Planos de Troquel', 'Pre-prensa'],
-            thumbnail: 'https://images.unsplash.com/photo-1634942537034-2531766767d1?auto=format&fit=crop&w=1200&q=80',
+            sector: 'Gastronomía',
+            location: 'Pucallpa, Ucayali',
+            category: 'Branding',
+            description: 'Identidad de marca y sistema gráfico comercial para cafetería regional.',
+            deliverables: ['Identidad Visual', 'Dirección de Arte'],
+            thumbnail: 'https://res.cloudinary.com/ddyrdetvm/image/upload/v1769712977/vectore-agency/d4vifhner4a0rmcbejni.avif',
             images: [
-                { url: 'https://images.unsplash.com/photo-1634942537034-2531766767d1?auto=format&fit=crop&w=1400&q=85', caption: 'Visualización CGI previa a tiraje masivo.' }
+                { url: 'https://res.cloudinary.com/ddyrdetvm/image/upload/v1769712977/vectore-agency/d4vifhner4a0rmcbejni.avif', caption: 'Branding Mati Café.' }
             ],
-            date: '2026-08-20',
-            isFeatured: true
-        },
-        {
-            _id: 'case-arquitectura-stand',
-            title: 'Diseño y Fabricación de Módulo Comercial Llave en Mano',
-            client: 'Operador Corporativo Regional',
-            isWhiteLabel: false,
-            sector: 'Arquitectura Comercial',
-            location: 'Pucallpa',
-            category: 'Arquitectura & Stands',
-            description: 'Expediente técnico para centro comercial, estructura metálica, mobiliario corporativo e iluminación LED.',
-            deliverables: ['Expediente Mall', 'Renders 3D', 'Fabricación & Montaje'],
-            thumbnail: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80',
-            images: [
-                { url: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=85', caption: 'Acabados comerciales de alto tránsito.' }
-            ],
-            date: '2026-07-10',
+            date: '2026-01-29',
             isFeatured: false
+        },
+        {
+            _id: 'case-tita-tours',
+            title: 'Turismo',
+            client: 'Tita Tours',
+            isWhiteLabel: false,
+            sector: 'Turismo',
+            location: 'Pucallpa, Ucayali',
+            category: 'Catálogo Virtual',
+            description: 'Catálogo digital comercial y sistema visual para operadora de turismo.',
+            deliverables: ['Catálogo Digital', 'Identidad Visual'],
+            thumbnail: 'https://res.cloudinary.com/ddyrdetvm/image/upload/v1769713129/vectore-agency/mpbezdxyyf6uampjw8m2.avif',
+            images: [
+                { url: 'https://res.cloudinary.com/ddyrdetvm/image/upload/v1769713129/vectore-agency/mpbezdxyyf6uampjw8m2.avif', caption: 'Catálogo virtual Tita Tours.' }
+            ],
+            date: '2026-01-29',
+            isFeatured: false
+        }
+    ];
+
+    const FALLBACK_TESTIMONIALS = [
+        {
+            _id: 'test-ny-wrapz',
+            clientName: 'Emmanuel',
+            businessName: 'NY Wrapz (Nueva York)',
+            comment: 'Mis clientes quedan muy contentos con los diseños que Vectore hace para sus vehículos.',
+            photo: 'https://res.cloudinary.com/ddyrdetvm/image/upload/v1769895934/vectore-agency/gkuohopekhumifrttthg.avif'
+        },
+        {
+            _id: 'test-pintos',
+            clientName: 'Alberth',
+            businessName: "Pinto's Barbershop",
+            comment: 'Gracias al ojo experto de Vectore pude darle a mi local de barbería una nueva estética.',
+            photo: 'https://res.cloudinary.com/ddyrdetvm/image/upload/v1769893553/vectore-agency/emkjmjxcdkzjrajedmxl.avif'
+        },
+        {
+            _id: 'test-tita-tours',
+            clientName: 'Nuria',
+            businessName: 'Tita Tours',
+            comment: 'Desde la creación de mi Logo, mi empresa de turismo en Pucallpa se ha posicionado entre los más destacados de la región.',
+            photo: 'https://res.cloudinary.com/ddyrdetvm/image/upload/v1769202311/vectore-agency/t1cjgwfidmfdlicds2wm.avif'
         }
     ];
 
@@ -118,64 +107,48 @@
             name: 'Señalética Normativa',
             category: 'estructuras',
             tagLabel: 'Corpóreos & Señalética',
-            icon: '🛡️',
-            description: 'Señalización fotoluminiscente, reflectiva y directorios en PVC, Celtex y acrílico para plantas, clínicas y malls.'
+            imageUrl: 'https://res.cloudinary.com/ddyrdetvm/image/upload/v1774388332/vectore-agency/gshrthcay0ll2ulyrkd6.avif',
+            description: 'Señalización fotoluminiscente, reflectiva y directorios en PVC, Celtex y acrílico para locales y plantas.'
         },
         {
             _id: 'ws-2',
-            name: 'Viniles para Malls y Cines',
+            name: 'Viniles de Gran Formato UV',
             category: 'gran-formato',
             tagLabel: 'Gran Formato UV',
-            icon: '🖨️',
-            description: 'Impresión UV de alto tránsito, murales promocionales, vinil microperforado y gráficas de estreno para salas y retail.'
+            imageUrl: 'https://res.cloudinary.com/ddyrdetvm/image/upload/v1774390071/vectore-agency/ytjbsndu4oldrlyznu58.avif',
+            description: 'Impresión UV de alto tránsito, murales promocionales y vinil microperforado para retail y fachadas.'
         },
         {
             _id: 'ws-3',
             name: 'Letreros Corpóreos LED',
             category: 'estructuras',
             tagLabel: 'Corpóreos & LED',
-            icon: '💡',
-            description: 'Fabricación de letras volumétricas en acrílico, Alucobond y acero con iluminación LED IP67 y montaje certificado.'
+            imageUrl: 'https://res.cloudinary.com/ddyrdetvm/image/upload/v1769636974/vectore-agency/hv0yzecbqtpkmnepnm84.avif',
+            description: 'Letras volumétricas en acrílico, Alucobond y acero con iluminación LED y montaje supervisado.'
         },
         {
             _id: 'ws-4',
-            name: 'Displays BTL',
-            category: 'estructuras',
-            tagLabel: 'Activaciones BTL',
-            icon: '🏛️',
-            description: 'Counters promocionales, backings de prensa, tótems rígidos y exhibidores listos para despliegues corporativos.'
+            name: 'Banner Alta Resistencia',
+            category: 'gran-formato',
+            tagLabel: 'Gigantografías',
+            imageUrl: 'https://res.cloudinary.com/ddyrdetvm/image/upload/v1774388343/vectore-agency/pev18oulushdyoe1dhft.avif',
+            description: 'Impresión en lona gruesa de alta durabilidad exterior para fachadas, eventos y campañas.'
         },
         {
             _id: 'ws-5',
-            name: 'Gigantografías & Lonas UV',
-            category: 'gran-formato',
-            tagLabel: 'Gran Formato',
-            icon: '🖼️',
-            description: 'Impresión de alta resistencia solar y lluvia para fachadas comerciales, vallas y puntos de venta.'
+            name: 'Vinil Vehicular Parcial',
+            category: 'vehicular',
+            tagLabel: 'Vehicular',
+            imageUrl: 'https://res.cloudinary.com/ddyrdetvm/image/upload/v1793476559/vectore-agency/nuebci2oonsiwjbe4gmt.avif',
+            description: 'Rotulación comercial parcial con vinil automotriz laminado UV para flotas y reparto.'
         },
         {
             _id: 'ws-6',
-            name: 'Brandeo de Flotas Vehiculares',
-            category: 'gran-formato',
+            name: 'Rotulación Integral de Moto',
+            category: 'vehicular',
             tagLabel: 'Vehicular',
-            icon: '🚚',
-            description: 'Rotulación parcial o integral de unidades de reparto con vinil vehicular y laminado protector UV.'
-        },
-        {
-            _id: 'ws-7',
-            name: 'Etiquetas Troqueladas & DTF UV',
-            category: 'impresion',
-            tagLabel: 'Imprenta & UV',
-            icon: '🏷️',
-            description: 'Etiquetas autoadhesivas resistentes al agua y fricción para líneas de producto y promociones.'
-        },
-        {
-            _id: 'ws-8',
-            name: 'Merchandising Corporativo',
-            category: 'merch',
-            tagLabel: 'Merchandising',
-            icon: '🎁',
-            description: 'Kits institucionales, tomatodos grabados en láser, tazas y textil corporativo por volumen.'
+            imageUrl: 'https://res.cloudinary.com/ddyrdetvm/image/upload/v1769638416/vectore-agency/qdfzwge8tufb2panywyu.avif',
+            description: 'Diseño a medida y aplicación con vinil adhesivo laminado de alta resistencia.'
         }
     ];
 
@@ -247,6 +220,7 @@
         renderSectorsMarquee(FALLBACK_SECTORS);
         state.cases = FALLBACK_CASES;
         renderCasesGrid();
+        renderTestimonialsGrid(FALLBACK_TESTIMONIALS);
         bindFloatingProjectCard(FALLBACK_CASES[0], 'OPEN PROJECT');
         state.workshopItems = FALLBACK_WORKSHOP;
         renderWorkshopGrid();
@@ -255,6 +229,7 @@
         Promise.allSettled([
             loadSiteConfig(),
             loadPortfolio(),
+            loadTestimonials(),
             loadWorkshop(),
             loadSoftwarePreview()
         ]).finally(() => {
@@ -342,7 +317,7 @@
         const copyBtn = document.getElementById('copyEmailBtn');
         if (!copyBtn) return;
         copyBtn.addEventListener('click', async () => {
-            const email = copyBtn.getAttribute('data-copy-email') || 'agenciavectore@gmail.com';
+            const email = copyBtn.getAttribute('data-copy-email') || 'contacto@agenciavectore.com';
             try {
                 await navigator.clipboard.writeText(email);
                 const prev = copyBtn.textContent;
@@ -595,15 +570,57 @@
             proj.category,
             proj.sector,
             proj.title,
+            proj.client,
             proj.description,
             ...(Array.isArray(proj.tags) ? proj.tags : [])
         ].join(' ').toLowerCase();
 
-        if (filter === 'btl') return /btl|producci|impresi|gigantograf|vinil|activaci|flota|rotul|branding|campa/.test(haystack);
-        if (filter === 'arquitectura') return /arquitect|interior|stand|isla|retail|módulo|modulo|señal|mobiliario/.test(haystack);
-        if (filter === '3d') return /3d|packag|empaque|envase|render|cgi|modelado|etiqueta/.test(haystack);
-        if (filter === 'software') return /software|web|app|saas|ia|inteligencia|sistema|erp|digital|flow/.test(haystack);
+        if (filter === 'wraps') return /wrap|vehicul|van|flota|moto|rotul/.test(haystack);
+        if (filter === 'branding') return /branding|logo|identidad|men[uú]|carta|gr[aá]fic|marinera/.test(haystack);
+        if (filter === 'publicidad') return /flyer|cat[aá]logo|virtual|pantalla|led|promo|digital|turismo/.test(haystack);
         return true;
+    }
+
+    // =========================================================================
+    // REAL TESTIMONIALS (/api/testimonials)
+    // =========================================================================
+    async function loadTestimonials() {
+        try {
+            const res = await api.getTestimonials();
+            const items = Array.isArray(res?.data) ? res.data.filter(t => t.isActive !== false && t.comment) : [];
+            if (items.length > 0) {
+                renderTestimonialsGrid(items);
+            }
+        } catch (err) {
+            console.warn('Testimonials fallback:', err.message);
+        }
+    }
+
+    function renderTestimonialsGrid(items) {
+        const grid = document.getElementById('testimonialsGrid');
+        if (!grid || !Array.isArray(items) || items.length === 0) return;
+
+        grid.innerHTML = items.map((t) => {
+            const cleanComment = String(t.comment || '').replace(/[\u{1F300}-\u{1FAFF}]/gu, '').trim();
+            const avatar = t.photo
+                ? `<img src="${escapeHtml(t.photo)}" alt="${escapeHtml(t.clientName)}" class="testimonial-card__avatar" loading="lazy">`
+                : '';
+            return `
+                <article class="testimonial-card">
+                    <div>
+                        <div class="testimonial-card__stars" aria-label="5 de 5 estrellas">★★★★★</div>
+                        <p class="testimonial-card__quote">“${escapeHtml(cleanComment)}”</p>
+                    </div>
+                    <div class="testimonial-card__author">
+                        ${avatar}
+                        <div>
+                            <strong class="testimonial-card__name">${escapeHtml(t.clientName)}</strong>
+                            <span class="testimonial-card__role">${escapeHtml(t.businessName || 'Cliente')}</span>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }).join('');
     }
 
     function renderCasesGrid() {
@@ -761,7 +778,7 @@
     }
 
     // =========================================================================
-    // IN-HOUSE WORKSHOP (/api/products WITHOUT REPETITIVE TAGS OR RETAIL PRICES)
+    // LOCAL PRODUCTION WITH ALLIED WORKSHOPS (/api/products WITHOUT REPETITIVE TAGS OR RETAIL PRICES)
     // =========================================================================
     async function loadWorkshop() {
         const chipsWrap = document.getElementById('workshopChips');
@@ -777,35 +794,51 @@
             });
         }
 
-        const res = await api.getProducts({ limit: 24 });
+        const res = await api.getProducts({ limit: 30 });
         const dbItems = Array.isArray(res?.data) ? res.data : [];
         if (dbItems.length > 0) {
-            state.workshopItems = dbItems.map(mapDbProductToWorkshopItem);
-            renderWorkshopGrid();
+            const seenImages = new Set();
+            const excludedPattern = /(taza|sticker|tr[ií]ptico|polo|tarjeta|fotograf[ií]a|dise[ñn]o web|manual de marca|video y animaci|identidad corporativa|render 3d|ambientaci[oó]n|displays btl|plancha de vinil|letrero luminoso circular|se[ñn]al[eé]ticas$)/i;
+
+            const curated = dbItems
+                .filter(p => p.isAvailable !== false && !excludedPattern.test((p.name || '').trim()))
+                .map(mapDbProductToWorkshopItem)
+                .filter((item) => {
+                    // Zero emoji-only cards, zero Unsplash stock photos, zero duplicate images
+                    if (!item.imageUrl || /images\.unsplash\.com/i.test(item.imageUrl)) return false;
+                    if (seenImages.has(item.imageUrl)) return false;
+                    seenImages.add(item.imageUrl);
+                    return true;
+                });
+
+            if (curated.length > 0) {
+                state.workshopItems = curated;
+                renderWorkshopGrid();
+            }
         }
     }
 
     function mapDbProductToWorkshopItem(p) {
         const rawCat = `${p.category || ''} ${p.subcategory || ''} ${p.name || ''}`.toLowerCase();
-        let normCat = 'impresion';
-        let tagLabel = p.subcategory || 'Taller Propio';
+        let normCat = 'gran-formato';
+        let tagLabel = p.subcategory || 'Producción Local';
 
-        if (/gigantograf|banner|lona|vinil|flota|vehicul|gran formato|rollup|mall|cine|mural/.test(rawCat)) {
+        if (/moto|vehicul|wrap|flota|tuning/.test(rawCat)) {
+            normCat = 'vehicular';
+            tagLabel = 'Vehicular';
+        } else if (/letrero|corp|acr[ií]lico|led|se[ñn]al|mdf|estructura/.test(rawCat)) {
+            normCat = 'estructuras';
+            tagLabel = p.subcategory || 'Corpóreos & Señalética';
+        } else if (/gigantograf|banner|lona|vinil|gran formato|mall|cine|mural/.test(rawCat)) {
             normCat = 'gran-formato';
             tagLabel = p.subcategory || 'Gran Formato';
-        } else if (/letrero|corp|acr[ií]lico|led|stand|estructura|se[ñn]al|interior|arquitect|display|btl|counter|backing|pop|m[oó]dulo|t[oó]tem/.test(rawCat)) {
-            normCat = 'estructuras';
-            tagLabel = p.subcategory || 'Corpóreos & LED';
-        } else if (/merch|polo|gorra|taza|tomatodo|lapicero|llavero|bolsa|regalo/.test(rawCat)) {
-            normCat = 'merch';
-            tagLabel = p.subcategory || 'Merchandising';
         }
 
         const imgUrl = Array.isArray(p.images) && p.images[0]?.url ? p.images[0].url : '';
         const specs = Array.isArray(p.features) && p.features.length > 0
             ? p.features.slice(0, 2)
             : [];
-        const cleanDescription = String(p.description || 'Producción directa en nuestro taller de Pucallpa.')
+        const cleanDescription = String(p.description || 'Producción coordinada con talleres aliados locales en Pucallpa.')
             .replace(/["”]+$/g, '')
             .trim();
 
@@ -815,7 +848,6 @@
             category: normCat,
             tagLabel,
             imageUrl: imgUrl,
-            icon: p.icon || '⚙️',
             description: cleanDescription,
             specs
         };
@@ -825,17 +857,16 @@
         const grid = document.getElementById('workshopGrid');
         if (!grid) return;
 
+        const realOnly = state.workshopItems.filter(
+            item => item.imageUrl && !/images\.unsplash\.com/i.test(item.imageUrl)
+        );
         const filtered = state.activeWorkshopFilter === 'all'
-            ? state.workshopItems
-            : state.workshopItems.filter(item => item.category === state.activeWorkshopFilter);
+            ? realOnly
+            : realOnly.filter(item => item.category === state.activeWorkshopFilter);
 
-        const list = filtered.length > 0 ? filtered : state.workshopItems;
+        const list = filtered.length > 0 ? filtered : realOnly;
 
         grid.innerHTML = list.map((item) => {
-            const visual = item.imageUrl
-                ? `<img src="${escapeHtml(item.imageUrl)}" alt="${escapeHtml(item.name)}" loading="lazy">`
-                : `<span class="workshop-card__placeholder">${escapeHtml(item.icon || '⚙️')}</span>`;
-
             const specsHtml = Array.isArray(item.specs) && item.specs.length > 0
                 ? `<div class="workshop-specs">${item.specs.map(s => `<span class="workshop-spec">${escapeHtml(s)}</span>`).join('')}</div>`
                 : '';
@@ -843,7 +874,7 @@
             return `
                 <article class="workshop-card">
                     <div class="workshop-card__visual">
-                        ${visual}
+                        <img src="${escapeHtml(item.imageUrl)}" alt="${escapeHtml(item.name)}" loading="lazy">
                         ${item.tagLabel ? `<span class="workshop-card__tag">${escapeHtml(item.tagLabel)}</span>` : ''}
                     </div>
                     <div class="workshop-card__body">
@@ -854,7 +885,7 @@
                         </div>
                         <button type="button" class="btn-card-quote"
                             data-open-quote
-                            data-quote-service="Taller Propio In-House"
+                            data-quote-service="Producción Local (Talleres Aliados)"
                             data-quote-ref="${escapeHtml(item.name)}">
                             <span>Cotizar</span>
                             <span>↗</span>
@@ -1051,15 +1082,15 @@
             channel
         };
 
-        if (!payload.name || !payload.companyOrRuc || !payload.city || !payload.description) {
-            alert('Por favor completa Nombre, Empresa o RUC, Ciudad y el Resumen del proyecto.');
+        if (!payload.name || !payload.description) {
+            alert('Por favor completa tu Nombre y cuéntanos brevemente qué necesitas.');
             return;
         }
 
         if (channel === 'formal_proforma') {
             const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email);
             if (!emailOk) {
-                alert('Ingresa un correo corporativo válido para enviarte la proforma.');
+                alert('Ingresa un correo electrónico válido para enviarte la cotización.');
                 return;
             }
         }
@@ -1075,11 +1106,11 @@
             const waLines = [
                 '*COTIZACIÓN — AGENCIA VECTORE*',
                 '────────────────────────',
-                `• *Contacto:* ${payload.name}`,
-                `• *Empresa / RUC:* ${payload.companyOrRuc}`,
-                `• *Ciudad:* ${payload.city}`,
-                `• *Servicio:* ${payload.service}`
+                `• *Contacto:* ${payload.name}`
             ];
+            if (payload.companyOrRuc) waLines.push(`• *Negocio / Empresa:* ${payload.companyOrRuc}`);
+            if (payload.city) waLines.push(`• *Ciudad / País:* ${payload.city}`);
+            waLines.push(`• *Servicio:* ${payload.service}`);
             if (payload.referenceItem) {
                 waLines.push(`• *Ítem:* ${payload.referenceItem}`);
             }
@@ -1100,7 +1131,8 @@
                 const msgEl = successBox.querySelector('[data-success-msg]');
                 if (titleEl) titleEl.textContent = '¡Abriendo WhatsApp!';
                 if (msgEl) {
-                    msgEl.innerHTML = `Solicitud guardada para <strong>${escapeHtml(payload.companyOrRuc)}</strong>. Si no abrió automáticamente, <a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener" style="color:var(--vf-amber-text);text-decoration:underline;font-weight:600;">pulsa aquí para ir a WhatsApp</a>.`;
+                    const who = payload.companyOrRuc || payload.name;
+                    msgEl.innerHTML = `Solicitud guardada para <strong>${escapeHtml(who)}</strong>. Si no abrió automáticamente, <a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener" style="color:var(--vf-amber-text);text-decoration:underline;font-weight:600;">pulsa aquí para ir a WhatsApp</a>.`;
                 }
                 successBox.classList.add('is-visible');
             }

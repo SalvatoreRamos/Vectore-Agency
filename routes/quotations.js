@@ -48,10 +48,10 @@ router.post('/', quotationLimiter, async (req, res) => {
         const cleanDesc = (description || '').trim();
         const cleanEmail = (email || '').trim().toLowerCase();
 
-        if (!cleanName || !cleanEntity || !cleanCity || !cleanDesc) {
+        if (!cleanName || !cleanDesc) {
             return res.status(400).json({
                 success: false,
-                message: 'Por favor completa Nombre, Empresa o RUC, Ciudad y Descripción del proyecto.'
+                message: 'Por favor completa tu Nombre y cuéntanos brevemente qué necesitas.'
             });
         }
 
@@ -60,10 +60,12 @@ router.post('/', quotationLimiter, async (req, res) => {
             if (!cleanEmail || !emailRegex.test(cleanEmail)) {
                 return res.status(400).json({
                     success: false,
-                    message: 'Para enviar una Proforma Formal se requiere un correo corporativo válido.'
+                    message: 'Ingresa un correo electrónico válido para enviarte la cotización.'
                 });
             }
         }
+
+        const safeSource = ['en', 'es', 'b2b'].includes(req.body.source) ? req.body.source : 'b2b';
 
         const lead = new Lead({
             name: cleanName,
@@ -79,7 +81,7 @@ router.post('/', quotationLimiter, async (req, res) => {
             rfpLink: (rfpLink || '').trim(),
             timeline,
             budget,
-            source: 'b2b'
+            source: safeSource
         });
 
         await lead.save();
@@ -91,19 +93,19 @@ router.post('/', quotationLimiter, async (req, res) => {
 
             sendEmail({
                 email: adminRecipient,
-                subject: `[${lead.quotationCode}] Nueva Cotización B2B — ${cleanEntity} (${cleanCity})`,
+                subject: `[${lead.quotationCode}] Nueva Cotización — ${cleanEntity || cleanName}${cleanCity ? ` (${cleanCity})` : ''}`,
                 message: `
                     <div style="font-family: Inter, Arial, sans-serif; max-width: 600px; color: #130e3a;">
-                        <h2 style="color: #8655FF; margin-bottom: 4px;">Nueva Solicitud Corporativa ${lead.quotationCode}</h2>
-                        <p style="color: #555; margin-top: 0;">Canal: <strong>${channelLabel}</strong> · Score B2B: <strong>${lead.qualificationScore}/100</strong></p>
+                        <h2 style="color: #8655FF; margin-bottom: 4px;">Nueva Solicitud ${lead.quotationCode}</h2>
+                        <p style="color: #555; margin-top: 0;">Canal: <strong>${channelLabel}</strong> · Origen: <strong>${safeSource.toUpperCase()}</strong> · Score: <strong>${lead.qualificationScore}/100</strong></p>
                         <table style="width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px;">
                             <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Contacto:</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${cleanName}</td></tr>
-                            <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Empresa / RUC:</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${cleanEntity}</td></tr>
-                            <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Ciudad / Eje:</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${cleanCity}</td></tr>
-                            <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Línea:</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${lead.service || 'General B2B'} ${lead.referenceItem ? `(${lead.referenceItem})` : ''}</td></tr>
+                            ${cleanEntity ? `<tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Negocio / Empresa:</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${cleanEntity}</td></tr>` : ''}
+                            ${cleanCity ? `<tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Ciudad / País:</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${cleanCity}</td></tr>` : ''}
+                            <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Servicio:</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${lead.service || 'Consulta General'} ${lead.referenceItem ? `(${lead.referenceItem})` : ''}</td></tr>
                             ${cleanEmail ? `<tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Email:</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${cleanEmail}</td></tr>` : ''}
                             ${lead.phone ? `<tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Teléfono:</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${lead.phone}</td></tr>` : ''}
-                            ${lead.rfpLink ? `<tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>TDR / Archivos:</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;"><a href="${lead.rfpLink}">${lead.rfpLink}</a></td></tr>` : ''}
+                            ${lead.rfpLink ? `<tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Archivos / Link:</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;"><a href="${lead.rfpLink}">${lead.rfpLink}</a></td></tr>` : ''}
                         </table>
                         <div style="background: #f6f7fb; padding: 14px; border-radius: 8px; font-size: 14px;">
                             <strong>Requerimiento:</strong><br/>${cleanDesc.replace(/\n/g, '<br/>')}
@@ -113,23 +115,40 @@ router.post('/', quotationLimiter, async (req, res) => {
             }).catch((err) => console.warn('Admin quotation email skipped:', err.message));
 
             if (lead.channel === 'formal_proforma' && cleanEmail) {
+                const isEn = safeSource === 'en';
                 sendEmail({
                     email: cleanEmail,
-                    subject: `Recepción de Solicitud Corporativa ${lead.quotationCode} — Agencia Vectore`,
-                    message: `
+                    subject: isEn
+                        ? `Quote Request Received (${lead.quotationCode}) — Agencia Vectore`
+                        : `Solicitud Recibida (${lead.quotationCode}) — Agencia Vectore`,
+                    message: isEn ? `
                         <div style="font-family: Inter, Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #130e3a; line-height: 1.6;">
                             <div style="background: #0c0927; color: #fff; padding: 24px; border-radius: 12px 12px 0 0;">
-                                <span style="font-size: 12px; letter-spacing: 0.1em; color: #a67fff; text-transform: uppercase;">Agencia Vectore · División Corporativa B2B</span>
+                                <span style="font-size: 12px; letter-spacing: 0.1em; color: #a67fff; text-transform: uppercase;">Agencia Vectore · International Studio</span>
+                                <h2 style="margin: 8px 0 0;">Request Registered: ${lead.quotationCode}</h2>
+                            </div>
+                            <div style="border: 1px solid #e5e7eb; border-top: none; padding: 24px; border-radius: 0 0 12px 12px;">
+                                <p>Hi <strong>${cleanName}</strong>,</p>
+                                <p>Thanks for reaching out! We've received your brief${cleanEntity ? ` for <strong>${cleanEntity}</strong>` : ''} and will reply shortly with timeline and pricing.</p>
+                                <p style="background: #f6f7fb; padding: 12px 16px; border-left: 3px solid #8655FF; font-size: 14px;">
+                                    <strong>Reference Code:</strong> ${lead.quotationCode}<br/>
+                                    <strong>Direct Contact:</strong> contacto@agenciavectore.com · +51 950 699 910
+                                </p>
+                            </div>
+                        </div>
+                    ` : `
+                        <div style="font-family: Inter, Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #130e3a; line-height: 1.6;">
+                            <div style="background: #0c0927; color: #fff; padding: 24px; border-radius: 12px 12px 0 0;">
+                                <span style="font-size: 12px; letter-spacing: 0.1em; color: #a67fff; text-transform: uppercase;">Agencia Vectore</span>
                                 <h2 style="margin: 8px 0 0;">Solicitud Registrada: ${lead.quotationCode}</h2>
                             </div>
                             <div style="border: 1px solid #e5e7eb; border-top: none; padding: 24px; border-radius: 0 0 12px 12px;">
-                                <p>Estimado(a) <strong>${cleanName}</strong>,</p>
-                                <p>Hemos recibido el requerimiento técnico para <strong>${cleanEntity}</strong> (${cleanCity}). Nuestro equipo de ingeniería y cuentas corporativas está evaluando el alcance para remitirle la proforma formal con RUC y cronograma tentativo.</p>
+                                <p>Hola <strong>${cleanName}</strong>,</p>
+                                <p>Recibimos tu consulta${cleanEntity ? ` para <strong>${cleanEntity}</strong>` : ''}. Estamos revisando el alcance para responderte a la brevedad con la cotización.</p>
                                 <p style="background: #f6f7fb; padding: 12px 16px; border-left: 3px solid #8655FF; font-size: 14px;">
-                                    <strong>Código de Expediente:</strong> ${lead.quotationCode}<br/>
-                                    <strong>Atención Directa:</strong> agenciavectore@gmail.com · +51 950 699 910
+                                    <strong>Código de Solicitud:</strong> ${lead.quotationCode}<br/>
+                                    <strong>Atención Directa:</strong> contacto@agenciavectore.com · +51 950 699 910
                                 </p>
-                                <p style="font-size: 13px; color: #666; margin-top: 24px;">Agencia Vectore · Publicidad BTL, Arquitectura Comercial & Ingeniería de Software.</p>
                             </div>
                         </div>
                     `
