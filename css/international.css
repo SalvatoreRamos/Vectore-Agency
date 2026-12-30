@@ -218,6 +218,36 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.wraps-gallery-grid--single {
+    grid-template-columns: 1fr;
+}
+
+.wraps-gallery-grid--single .wrap-card {
+    display: grid;
+    grid-template-columns: 1.25fr 0.95fr;
+    align-items: stretch;
+}
+
+.wraps-gallery-grid--single .wrap-card__media {
+    aspect-ratio: 16 / 10;
+    height: 100%;
+}
+
+.wraps-gallery-grid--single .wrap-card__body {
+    padding: clamp(22px, 3vw, 34px);
+}
+
+.wraps-gallery-grid--single .wrap-card__title {
+    font-size: clamp(1.25rem, 2vw, 1.65rem);
+}
+
+.wrap-card__media video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
 .wrap-card {
     background: var(--vf-surface);
     border: 1px solid var(--vf-border-subtle);
@@ -520,6 +550,8 @@
 @media (max-width: 720px) {
     .wraps-gallery-grid,
     .wraps-gallery-grid--two,
+    .wraps-gallery-grid--single,
+    .wraps-gallery-grid--single .wrap-card,
     .specs-grid,
     .process-grid,
     .proof-spotlight {

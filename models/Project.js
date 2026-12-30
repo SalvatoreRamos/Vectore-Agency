@@ -67,6 +67,24 @@ const projectSchema = new mongoose.Schema({
         type: String,
         enum: ['local', 'global'],
         default: 'local'
+    },
+    showInWraps: {
+        type: Boolean,
+        default: false
+    },
+    wrapsOrder: {
+        type: Number,
+        default: 0
+    },
+    titleEn: {
+        type: String,
+        trim: true,
+        default: ''
+    },
+    descriptionEn: {
+        type: String,
+        trim: true,
+        default: ''
     }
 }, {
     timestamps: true

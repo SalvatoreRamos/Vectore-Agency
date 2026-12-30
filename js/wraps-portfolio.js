@@ -40,45 +40,17 @@
         'ovymojmhdnudfmhsdojx'
     ]);
 
-    // Gallery shows non-duplicate wrap projects + automatically loads new wrap projects uploaded in Admin
-    const BASE_WRAP_ITEMS = [
-        {
-            id: 'fleet-partial',
-            title: 'Commercial Fleet — Partial Vinyl Wrap',
-            subtitle: 'Production Layout · Laminated UV Vinyl',
-            description: 'Cost-effective high-impact partial wrap layout optimized to minimize material waste and speed up installation.',
-            tag: 'PARTIAL WRAP',
-            image: 'https://res.cloudinary.com/ddyrdetvm/image/upload/v1793476559/vectore-agency/nuebci2oonsiwjbe4gmt.avif',
-            photos: [
-                {
-                    url: 'https://res.cloudinary.com/ddyrdetvm/image/upload/v1793476559/vectore-agency/nuebci2oonsiwjbe4gmt.avif',
-                    caption: 'Commercial Fleet — Partial Vinyl Wrap'
-                }
-            ],
-            featured: false
-        },
-        {
-            id: 'moto-full',
-            title: 'Custom Full Motorcycle Wrap',
-            subtitle: 'Bespoke Graphics · Full Coverage',
-            description: 'Aggressive panel-matched contour design engineered for tight curves and multi-piece fairing installation.',
-            tag: 'MOTO WRAP',
-            image: 'https://res.cloudinary.com/ddyrdetvm/image/upload/v1769638416/vectore-agency/qdfzwge8tufb2panywyu.avif',
-            photos: [
-                {
-                    url: 'https://res.cloudinary.com/ddyrdetvm/image/upload/v1769638416/vectore-agency/qdfzwge8tufb2panywyu.avif',
-                    caption: 'Custom Full Motorcycle Wrap'
-                }
-            ],
-            featured: false
-        }
-    ];
-
+    // Real projects are loaded directly from Admin (/api/projects?wraps=true)
+    // No hardcoded Pucallpa catalog demos here — 100% real client wrap work managed from Admin
     const state = {
-        gallery: [...BASE_WRAP_ITEMS],
+        gallery: [],
         lightboxSlides: [],
         lightboxIdx: 0
     };
+
+    function isVideoUrl(url) {
+        return Boolean(url && (/\.(mp4|webm|ogg|mov)(\?|$)/i.test(url) || url.includes('/video/upload/')));
+    }
 
     function escapeHtml(str) {
         return String(str || '')
@@ -125,18 +97,31 @@
         const grid = document.getElementById('wrapsGalleryGrid');
         if (!grid) return;
 
+        grid.classList.toggle('wraps-gallery-grid--single', state.gallery.length === 1);
         grid.classList.toggle('wraps-gallery-grid--two', state.gallery.length === 2);
+
+        if (state.gallery.length === 0) {
+            grid.innerHTML = `
+                <div style="grid-column:1/-1;text-align:center;padding:42px 24px;border-radius:var(--radius-lg);border:1px dashed var(--vf-border-subtle);color:var(--vf-text-secondary);">
+                    Loading real commercial wrap projects…
+                </div>
+            `;
+            return;
+        }
 
         grid.innerHTML = state.gallery.map((item, idx) => {
             const count = Array.isArray(item.photos) ? item.photos.length : 1;
             const footerLabel = count > 1 ? `Inspect ${count} Views` : 'Inspect Full View';
+            const mediaHtml = isVideoUrl(item.image)
+                ? `<video src="${escapeHtml(item.image)}" autoplay loop muted playsinline></video>`
+                : `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy">`;
             return `
             <article class="wrap-card" data-wrap-idx="${idx}" role="button" tabindex="0">
                 <div class="wrap-card__media">
-                    <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy">
+                    ${mediaHtml}
                     <div class="wrap-card__badges">
                         <span class="badge-pill badge-pill--cat">${escapeHtml(item.tag)}</span>
-                        ${count > 1 ? `<span class="badge-pill badge-pill--cat">${count} PHOTOS</span>` : ''}
+                        ${count > 1 ? `<span class="badge-pill badge-pill--cat">${count} VIEWS</span>` : ''}
                     </div>
                 </div>
                 <div class="wrap-card__body">
@@ -167,24 +152,23 @@
     }
 
     async function hydrateExtraWrapProjects() {
-        if (!document.getElementById('wrapsGalleryGrid')) return;
+        const grid = document.getElementById('wrapsGalleryGrid');
+        if (!grid) return;
         try {
-            const res = await fetch(`${API_BASE}/projects`);
+            const res = await fetch(`${API_BASE}/projects?wraps=true`);
             const json = await res.json();
             const projects = Array.isArray(json?.data) ? json.data : [];
-            const seenUrls = new Set(state.gallery.map(i => i.image));
+            const seenUrls = new Set();
+            const built = [];
 
             projects.forEach((p) => {
-                const text = `${p.category || ''} ${p.title || ''} ${p.description || ''} ${p.client || ''}`.toLowerCase();
-                if (!/wrap|vehicul|van|truck|fleet|moto|rotul/.test(text)) return;
-
                 const rawUrls = [
                     p.thumbnail,
                     ...(Array.isArray(p.images) ? p.images.map(img => (typeof img === 'string' ? img : img?.url)) : [])
                 ].filter(Boolean);
 
-                // Skip Mela since it is already featured once in the Hero showcase
-                const isMela = /mela|ny wrapz/.test(text) || rawUrls.some((u) => {
+                // Deduplicate ONLY Mela (already featured once in the /wraps Hero) — never filter out other NY Wrapz projects!
+                const isMela = /\bmela\b/i.test(p.title || '') || rawUrls.some((u) => {
                     for (const id of MELA_DEDUP_IDS) {
                         if (u.includes(id)) return true;
                     }
@@ -200,26 +184,54 @@
                 if (!uniqueUrls.length || seenUrls.has(uniqueUrls[0])) return;
 
                 uniqueUrls.forEach(u => seenUrls.add(u));
-                const title = p.title || 'Commercial Wrap Project';
-                const subtitle = `${p.location || 'International'} · ${p.publicClientLabel || p.client || 'White-Label'}`;
-                state.gallery.unshift({
-                    id: String(p._id || `wrap-${seenUrls.size}`),
+                const title = (p.titleEn || p.title || 'Commercial Wrap Project').trim();
+                const description = (p.descriptionEn || p.description || 'Custom commercial vehicle wrap design delivered print-ready.').trim();
+                const subtitle = `${p.location || 'United States'} · ${p.publicClientLabel || p.client || 'White-Label'}`;
+                const photoSlides = uniqueUrls.filter(u => !isVideoUrl(u));
+                const slidesForLightbox = photoSlides.length ? photoSlides : uniqueUrls;
+
+                built.push({
+                    id: String(p._id || `wrap-${built.length + 1}`),
                     title,
                     subtitle,
-                    description: p.description || 'Custom commercial vehicle wrap design delivered print-ready.',
-                    tag: (p.category || 'WRAP PROJECT').toUpperCase(),
+                    description,
+                    tag: (p.category || 'VEHICLE WRAP').toUpperCase(),
                     image: uniqueUrls[0],
-                    photos: uniqueUrls.map((u, i) => ({
+                    photos: slidesForLightbox.map((u, i) => ({
                         url: u,
-                        caption: uniqueUrls.length > 1 ? `${title} (${i + 1}/${uniqueUrls.length})` : title
-                    })),
-                    featured: false
+                        caption: slidesForLightbox.length > 1 ? `${title} (${i + 1}/${slidesForLightbox.length})` : title
+                    }))
                 });
             });
 
+            if (built.length > 0) {
+                state.gallery = built;
+            } else {
+                // Fallback if no additional wraps are enabled yet: show Mela's 3-panel showcase
+                state.gallery = [{
+                    id: HERO_FEATURED_WRAP.id,
+                    title: HERO_FEATURED_WRAP.title,
+                    subtitle: HERO_FEATURED_WRAP.subtitle,
+                    description: 'Full commercial van wrap designed for beverage distribution in New York, delivered on exact 1:1 print-ready panels.',
+                    tag: 'NEW YORK · REAL CLIENT',
+                    image: HERO_FEATURED_WRAP.photos[0].url,
+                    photos: HERO_FEATURED_WRAP.photos
+                }];
+            }
+
             renderWrapGallery();
         } catch (err) {
-            console.warn('Wrap gallery using verified built-in portfolio:', err.message);
+            console.warn('Could not fetch /wraps projects:', err.message);
+            state.gallery = [{
+                id: HERO_FEATURED_WRAP.id,
+                title: HERO_FEATURED_WRAP.title,
+                subtitle: HERO_FEATURED_WRAP.subtitle,
+                description: 'Full commercial van wrap designed for beverage distribution in New York, delivered on exact 1:1 print-ready panels.',
+                tag: 'NEW YORK · REAL CLIENT',
+                image: HERO_FEATURED_WRAP.photos[0].url,
+                photos: HERO_FEATURED_WRAP.photos
+            }];
+            renderWrapGallery();
         }
     }
 

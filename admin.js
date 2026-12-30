@@ -923,6 +923,12 @@ async function fetchAndRenderProjects() {
     }
 }
 
+function isProjectInWraps(p) {
+    if (!p) return false;
+    if (typeof p.showInWraps === 'boolean') return p.showInWraps;
+    return p.scope === 'global' && /wrap|vehicul|flota|van|truck|moto/i.test(p.category || '');
+}
+
 function renderProjects() {
     if (!adminProjectsGrid) return;
     
@@ -931,13 +937,18 @@ function renderProjects() {
     
     const query = (projectSearchTerm || '').trim().toLowerCase();
     const filteredProjects = projects.filter(p => {
-        // Scope filter
-        if (window.projectFilter !== 'all' && p.scope !== window.projectFilter) return false;
+        // Scope / Wraps filter
+        if (window.projectFilter === 'wraps') {
+            if (!isProjectInWraps(p)) return false;
+        } else if (window.projectFilter !== 'all' && p.scope !== window.projectFilter) {
+            return false;
+        }
         
         // Search filter
         if (!query) return true;
         const haystack = [
             p.title,
+            p.titleEn,
             p.client,
             p.category,
             p.description
@@ -945,6 +956,17 @@ function renderProjects() {
         
         return haystack.includes(query);
     });
+
+    if (window.projectFilter === 'wraps') {
+        filteredProjects.sort((a, b) => {
+            const oa = Number(a.wrapsOrder || 0);
+            const ob = Number(b.wrapsOrder || 0);
+            if (oa > 0 && ob > 0 && oa !== ob) return oa - ob;
+            if (oa > 0 && ob <= 0) return -1;
+            if (ob > 0 && oa <= 0) return 1;
+            return new Date(b.createdAt || b.date || 0) - new Date(a.createdAt || a.date || 0);
+        });
+    }
 
     if (filteredProjects.length === 0) {
         adminProjectsGrid.innerHTML = '<div class="no-products">No hay proyectos en el portafolio para este filtro</div>';
@@ -958,6 +980,8 @@ function renderProjects() {
             project.thumbnail.includes('/video/upload/')
         );
         const scopeLabel = project.scope === 'global' ? '🌍 Global' : '🇵🇪 Local';
+        const inWraps = isProjectInWraps(project);
+        const orderBadge = inWraps && Number(project.wrapsOrder || 0) > 0 ? ` #${project.wrapsOrder}` : '';
 
         return `
         <div class="admin-product-card admin-card--portfolio" data-id="${projectId}" data-name="${project.title}">
@@ -969,6 +993,7 @@ function renderProjects() {
                             <div class="product-protection-overlay"></div>
                             <span class="category-badge badge-scope">${project.isWhiteLabel ? '🔒 NDA / Marca Blanca' : scopeLabel}</span>
                             <span class="category-badge badge-cat">${project.isFeatured ? '⭐ ' : ''}${project.category}</span>
+                            ${inWraps ? `<span class="category-badge" style="top:auto;bottom:10px;left:10px;background:#FFBB55;color:#12082E;font-weight:800;">🚗 /wraps${orderBadge}</span>` : ''}
                             ${isVideo ? `<span class="video-badge">VIDEO</span>` : ''}
                         </div>
             <div class="admin-product-info">
@@ -976,6 +1001,7 @@ function renderProjects() {
                 <p class="product-kicker">${project.sector || project.category || 'Caso B2B'}${project.client ? ` • ${project.client}` : ''}${project.location ? ` • 📍 ${project.location}` : ''}</p>
                 <p class="product-description">${project.description || 'Proyecto listo para edición y seguimiento desde el panel.'}</p>
                 <div class="admin-product-actions">
+                    <button type="button" class="btn-toggle-wraps" data-id="${projectId}" style="padding:8px 10px;border-radius:8px;border:1px solid ${inWraps ? 'rgba(255,187,85,0.6)' : 'rgba(134,85,255,0.35)'};background:${inWraps ? 'rgba(255,187,85,0.18)' : 'rgba(134,85,255,0.08)'};color:${inWraps ? '#9a5b00' : '#5b32d6'};font-weight:700;font-size:0.78rem;cursor:pointer;" title="${inWraps ? 'Quitar de /wraps' : 'Mostrar en /wraps'}">${inWraps ? '🚗 En /wraps ✓' : '+ /wraps'}</button>
                     <button class="btn-edit">Editar</button>
                     <button class="btn-delete">Eliminar</button>
                 </div>
@@ -1295,6 +1321,8 @@ function openAddProjectModal() {
     editingProjectId = null;
     projectModalTitle.textContent = 'Agregar Proyecto';
     projectForm.reset();
+    if (document.getElementById('pShowInWraps')) document.getElementById('pShowInWraps').checked = window.projectFilter === 'wraps';
+    if (document.getElementById('pWrapsOrder')) document.getElementById('pWrapsOrder').value = '0';
     projectFormModal.classList.add('active');
 }
 
@@ -1312,6 +1340,10 @@ function openEditProjectModal(id) {
     if (document.getElementById('pIsWhiteLabel')) document.getElementById('pIsWhiteLabel').checked = Boolean(project.isWhiteLabel);
     if (document.getElementById('pPublicClientLabel')) document.getElementById('pPublicClientLabel').value = project.publicClientLabel || '';
     if (document.getElementById('pIsFeatured')) document.getElementById('pIsFeatured').checked = Boolean(project.isFeatured);
+    if (document.getElementById('pShowInWraps')) document.getElementById('pShowInWraps').checked = isProjectInWraps(project);
+    if (document.getElementById('pWrapsOrder')) document.getElementById('pWrapsOrder').value = Number(project.wrapsOrder || 0);
+    if (document.getElementById('pTitleEn')) document.getElementById('pTitleEn').value = project.titleEn || '';
+    if (document.getElementById('pDescriptionEn')) document.getElementById('pDescriptionEn').value = project.descriptionEn || '';
     if (document.getElementById('pDeliverables')) {
         document.getElementById('pDeliverables').value = Array.isArray(project.deliverables) ? project.deliverables.join(', ') : '';
     }
@@ -1694,6 +1726,7 @@ function setupEventListeners() {
         e.preventDefault();
         const gal = document.getElementById('pImageGallery').value;
         const delivsRaw = document.getElementById('pDeliverables') ? document.getElementById('pDeliverables').value : '';
+        const wrapsOrderRaw = document.getElementById('pWrapsOrder') ? Number(document.getElementById('pWrapsOrder').value) : 0;
         const data = {
             title: document.getElementById('pTitle').value,
             client: document.getElementById('pClient').value,
@@ -1703,6 +1736,10 @@ function setupEventListeners() {
             isWhiteLabel: document.getElementById('pIsWhiteLabel') ? document.getElementById('pIsWhiteLabel').checked : false,
             publicClientLabel: document.getElementById('pPublicClientLabel') ? document.getElementById('pPublicClientLabel').value : '',
             isFeatured: document.getElementById('pIsFeatured') ? document.getElementById('pIsFeatured').checked : false,
+            showInWraps: document.getElementById('pShowInWraps') ? document.getElementById('pShowInWraps').checked : false,
+            wrapsOrder: Number.isFinite(wrapsOrderRaw) && wrapsOrderRaw >= 0 ? wrapsOrderRaw : 0,
+            titleEn: document.getElementById('pTitleEn') ? document.getElementById('pTitleEn').value.trim() : '',
+            descriptionEn: document.getElementById('pDescriptionEn') ? document.getElementById('pDescriptionEn').value.trim() : '',
             deliverables: delivsRaw.split(',').map(s => s.trim()).filter(Boolean),
             scope: document.getElementById('pScope').value || 'local',
             description: document.getElementById('pDescription').value,
@@ -1752,7 +1789,25 @@ function setupEventListeners() {
         const d = getTargetData(e, '.btn-edit'); if (d) openEditModal(d.id);
         const del = getTargetData(e, '.btn-delete'); if (del) openDeleteModal(del.id, 'product', del.name);
     });
-    if (adminProjectsGrid) adminProjectsGrid.addEventListener('click', (e) => {
+    if (adminProjectsGrid) adminProjectsGrid.addEventListener('click', async (e) => {
+        const wrapsBtn = e.target.closest('.btn-toggle-wraps');
+        if (wrapsBtn) {
+            const id = wrapsBtn.dataset.id;
+            const proj = projects.find(p => (p._id || p.id) === id);
+            if (!proj) return;
+            const nextVal = !isProjectInWraps(proj);
+            wrapsBtn.disabled = true;
+            try {
+                await api.updateProject(id, { showInWraps: nextVal });
+                proj.showInWraps = nextVal;
+                renderProjects();
+                showToast(nextVal ? 'Agregado al portafolio /wraps' : 'Quitado del portafolio /wraps', 'success');
+            } catch (err) {
+                showToast('Error al actualizar visibilidad en /wraps', 'error');
+                wrapsBtn.disabled = false;
+            }
+            return;
+        }
         const d = getTargetData(e, '.btn-edit'); if (d) openEditProjectModal(d.id);
         const del = getTargetData(e, '.btn-delete'); if (del) openDeleteModal(del.id, 'project', del.name);
     });

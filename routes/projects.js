@@ -10,10 +10,19 @@ const router = express.Router();
 // @access  Public
 router.get('/', async (req, res) => {
     try {
-        const { scope, sector } = req.query;
+        const { scope, sector, wraps } = req.query;
         const query = {};
 
-        if (scope && scope !== 'all') {
+        if (wraps === 'true' || wraps === '1') {
+            query.$or = [
+                { showInWraps: true },
+                {
+                    showInWraps: { $exists: false },
+                    scope: 'global',
+                    category: { $regex: /wrap|vehicul|flota|van|truck|moto/i }
+                }
+            ];
+        } else if (scope && scope !== 'all') {
             if (scope === 'local') {
                 query.$or = [{ scope: 'local' }, { scope: { $exists: false } }, { scope: null }];
             } else {
@@ -25,7 +34,18 @@ router.get('/', async (req, res) => {
             query.sector = sector;
         }
 
-        const projects = await Project.find(query).sort({ isFeatured: -1, date: -1, createdAt: -1 });
+        let projects = await Project.find(query).sort({ isFeatured: -1, date: -1, createdAt: -1 });
+        if (wraps === 'true' || wraps === '1') {
+            projects.sort((a, b) => {
+                const oa = Number(a.wrapsOrder || 0);
+                const ob = Number(b.wrapsOrder || 0);
+                if (oa > 0 && ob > 0 && oa !== ob) return oa - ob;
+                if (oa > 0 && ob <= 0) return -1;
+                if (ob > 0 && oa <= 0) return 1;
+                return new Date(b.createdAt || b.date || 0) - new Date(a.createdAt || a.date || 0);
+            });
+        }
+
         const publicProjects = projects.map((p) => p.toPublicJSON());
 
         res.json({ success: true, data: publicProjects });

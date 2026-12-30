@@ -584,6 +584,7 @@
                             <button class="filter-btn active" data-project-filter="all">Todos</button>
                             <button class="filter-btn" data-project-filter="local">🇵🇪 Perú (Local)</button>
                             <button class="filter-btn" data-project-filter="global">🌍 Internacional</button>
+                            <button class="filter-btn" data-project-filter="wraps">🚗 Portafolio /wraps</button>
                         </div>
                     </div>
                     <div class="products-grid products-grid--portfolio" id="adminProjectsGrid">
@@ -1243,6 +1244,28 @@
                     </label>
                 </div>
 
+                <!-- Bloque Portafolio Internacional /wraps -->
+                <div class="form-group" style="padding:14px;border-radius:10px;background:rgba(255,187,85,0.08);border:1px solid rgba(255,187,85,0.34);">
+                    <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;">
+                        <input type="checkbox" id="pShowInWraps" style="width:auto;">
+                        🚗 Mostrar en Portafolio Internacional de Wraps (/wraps)
+                    </label>
+                    <div class="form-row" style="margin-top:10px;">
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label for="pWrapsOrder" style="font-size:0.82rem;">Orden en /wraps (1 = primero, 0 = más reciente)</label>
+                            <input type="number" id="pWrapsOrder" min="0" value="0" placeholder="0">
+                        </div>
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label for="pTitleEn" style="font-size:0.82rem;">Título en Inglés (Opcional para /wraps)</label>
+                            <input type="text" id="pTitleEn" placeholder="Ej: Tesla Cybertruck — Ink 181 Tattoo Studio">
+                        </div>
+                    </div>
+                    <div style="margin-top:10px;">
+                        <label for="pDescriptionEn" style="font-size:0.82rem;">Descripción en Inglés (Opcional para /wraps)</label>
+                        <textarea id="pDescriptionEn" rows="2" placeholder="Opcional — si lo dejas vacío se muestra la descripción principal"></textarea>
+                    </div>
+                </div>
+
                 <div class="form-group">
                     <label for="pDeliverables">Entregables Ejecutados (separados por coma)</label>
                     <input type="text" id="pDeliverables" placeholder="Ej: Impresión UV, Corpóreo Acrílico LED, Montaje Nocturno">
@@ -1568,7 +1591,7 @@
 
     <script src="confetti.browser.min.js"></script>
     <script src="api-client.js?v=20261218a"></script>
-    <script src="admin.js?v=20261218a"></script>
+    <script src="admin.js?v=20261230a"></script>
     <script src="cursor.js?v=20261031e"></script>
     <!-- Supabase for Express Orders -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
