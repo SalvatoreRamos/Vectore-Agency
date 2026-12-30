@@ -31,9 +31,29 @@
         <xhtml:link rel="alternate" hreflang="en" href="https://www.agenciavectore.com/wraps"/>
         <xhtml:link rel="alternate" hreflang="es-PE" href="https://www.agenciavectore.com/wraps"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://www.agenciavectore.com/wraps"/>
-        <lastmod>2026-12-29</lastmod>
+        <lastmod>2026-12-30</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.95</priority>
+    </url>
+
+    <!-- High-Intent B2B SEO Subpage: White-Label Overflow for Wrap Shops -->
+    <url>
+        <loc>https://www.agenciavectore.com/wraps/white-label</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://www.agenciavectore.com/wraps/white-label"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://www.agenciavectore.com/wraps/white-label"/>
+        <lastmod>2026-12-30</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+
+    <!-- High-Intent B2B SEO Subpage: Commercial Vans, Sprinters, Box Trucks & Food Trucks -->
+    <url>
+        <loc>https://www.agenciavectore.com/wraps/commercial-vans</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://www.agenciavectore.com/wraps/commercial-vans"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://www.agenciavectore.com/wraps/commercial-vans"/>
+        <lastmod>2026-12-30</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
     </url>
 
     <!-- Software & SaaS Hub (Vectore Flow & Cuadra) -->

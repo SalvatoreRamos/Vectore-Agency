@@ -223,7 +223,9 @@ const LEGACY_SINGLE_HOP_REDIRECTS = new Map([
   ['/catalogo.html', '/#produccion'],
   ['/checkout', '/#cotizar'],
   ['/checkout.html', '/#cotizar'],
-  ['/flow-express.html', '/vf']
+  ['/flow-express.html', '/vf'],
+  ['/wraps-white-label.html', '/wraps/white-label'],
+  ['/wraps-commercial-vans.html', '/wraps/commercial-vans']
 ]);
 
 const CLEAN_HTML_PAGES = new Set([
@@ -288,6 +290,7 @@ const revalidateStaticOpts = {
 };
 app.use('/css', express.static(path.join(__dirname, 'css'), revalidateStaticOpts));
 app.use('/js', express.static(path.join(__dirname, 'js'), revalidateStaticOpts));
+app.use('/assets/wraps', express.static(path.join(__dirname, 'assets/wraps'), { maxAge: '30d' }));
 app.use('/assets', express.static(path.join(__dirname, 'public/assets'), { maxAge: '1y', immutable: true }));
 app.use('/2027', express.static(path.join(__dirname, '2027'), { maxAge: '30d' }));
 app.use(express.static(__dirname, { index: false, ...revalidateStaticOpts }));
@@ -338,9 +341,17 @@ app.get('/en', (req, res) => {
   res.sendFile(path.join(__dirname, 'en.html'));
 });
 
-// International Vehicle Wraps Portfolio & Pitch Page
+// International Vehicle Wraps Portfolio & Pitch Page + High-Intent SEO Subpages
 app.get('/wraps', (req, res) => {
   res.sendFile(path.join(__dirname, 'wraps.html'));
+});
+
+app.get('/wraps/white-label', (req, res) => {
+  res.sendFile(path.join(__dirname, 'wraps-white-label.html'));
+});
+
+app.get('/wraps/commercial-vans', (req, res) => {
+  res.sendFile(path.join(__dirname, 'wraps-commercial-vans.html'));
 });
 
 // Vectore Flow & Cuadra Software Hub

@@ -142,6 +142,12 @@ const siteConfigSchema = new mongoose.Schema({
             type: [businessLineSchema],
             default: () => DEFAULT_BUSINESS_LINES
         }
+    },
+    migrations: {
+        wrapsPortfolioSeededV1: {
+            type: Boolean,
+            default: false
+        }
     }
 }, {
     timestamps: true
